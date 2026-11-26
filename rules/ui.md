@@ -84,6 +84,12 @@ Bunların yerine:
 - **Sekme şeridi tam genişlik olmaz**, içeriği kadar.
 - **Kutular sınırlı genişlikte ve ortalı:** geniş ekranda seçenekler, kartlar, pencereler uzamaz.
 - **Seçili sekme belli olur.** Koyu zeminde yalnızca ışık yetmez: işaret çizgisi + belirgin yazı, ötekiler sönük. *(21 Kasım 2026.)*
+  Soldaki dikey sekme sütununda (ikon üstte, ad altta) seçili sekme zemin kutusu ve yanındaki çizgiyle gösterilmez: dolu
+  ikon + kalın, parlak yazı yeter, ötekiler ince ikon ve sönük yazı. *(26 Kasım 2026, web kenar sütunu: kutu + çizgi beğenilmedi.)*
+- **Seçili filtre düğmesi bağırmaz.** Seçili çip beyaza dönmez, kendi rengiyle dolmaz, renkli çerçeve de almaz: zeminin
+  bir ton açığı + gri tonlarında, zor fark edilen ince (1 px) çerçeve + parlak yazı, ötekiler sönük; ikonun rengi aynı
+  kalır. *(26 Kasım 2026, harita tür düğmeleri: beyaz dolu, renk dolu, renkli çerçeve sırayla beğenilmedi; yandaki iki
+  seçenekli geçişin seçili tarafı gibi olması istendi.)*
 - **Logo bir kez.** Sitede logo yalnızca üst çubukta; alt bilgide ad düz yazıyla. *(11 Kasım 2026.)*
 - **Kişi kullanıcı adıyla görünür**, gerçek adıyla değil; gerçek ad yalnızca kullanıcı adı boşsa yedek. *(29 Eylül 2026.)*
 - **Ekrandaki metin koda yazılmaz**, çeviri dosyasına; tarih, sayı, para kullanıcının diline göre biçimlenir.
