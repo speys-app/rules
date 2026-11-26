@@ -1,11 +1,11 @@
-import type { Route } from "./+types/home";
+import type { Route } from "./+types/ui";
 import { loadRules, type Block } from "../lib/rules.server";
 import { Example } from "../components/examples";
 
-const REPO = "https://github.com/speys-app/ui-rules";
+const REPO = "https://github.com/speys-app/rules";
 
 export async function loader() {
-  return loadRules();
+  return loadRules("ui");
 }
 
 export const meta: Route.MetaFunction = () => [
@@ -30,10 +30,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div className="topbar-in">
           <a href="/" className="brand">
             <img src="/favicon.svg" alt="Speys" width={28} height={28} />
-            <span>{title}</span>
+            <span>Kurallar</span>
           </a>
           <nav className="toplinks">
-            <a href="/ui-rules.md">Markdown</a>
+            <a href="/ui.md">Markdown</a>
             <a href={REPO}>GitHub</a>
           </nav>
         </div>
@@ -55,7 +55,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <Blocks blocks={intro} />
           <div className="for-claude">
             <p>
-              Claude'a vermek için: <code>Arayüz işinden önce https://ui.speys.site/ui-rules.md adresindeki kuralları oku ve uy.</code>
+              Claude'a vermek için: <code>Arayüz işinden önce https://rules.speys.site/ui.md adresindeki kuralları oku ve uy.</code>
             </p>
           </div>
           {sections.map((s) => (

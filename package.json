@@ -1,10 +1,10 @@
 {
-  "name": "speys-ui-rules",
+  "name": "speys-rules",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "react-router dev --port 5480 --strictPort",
-    "build": "react-router build && cp ui-rules.md build/client/ui-rules.md",
+    "build": "react-router build && cp rules/*.md build/client/",
     "typecheck": "react-router typegen && tsc --noEmit",
     "deploy": "bun run build && bunx wrangler@4 deploy"
   },

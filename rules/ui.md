@@ -6,8 +6,8 @@ kurallarında durur; çelişirse buradaki genel kural geçerlidir, ama ayrıntı
 
 Her kural sahibinin bir kararından çıktı; tarihi ve olayı yanında. Yeni kural eklerken aynı biçimde: kural, kısa gerekçe, tarih.
 
-Bu dosya kaynaktır: [ui.speys.site](https://ui.speys.site) bundan üretilir, kuralların altına canlı "olmaz / olur" örnekleri
-koyar (`<!-- example: … -->` satırları). Claude'a vermek için: "Arayüz işinden önce https://ui.speys.site/ui-rules.md
+Bu dosya kaynaktır: [rules.speys.site/ui](https://rules.speys.site/ui) bundan üretilir, kuralların altına canlı "olmaz / olur" örnekleri
+koyar (`<!-- example: … -->` satırları). Claude'a vermek için: "Arayüz işinden önce https://rules.speys.site/ui.md
 adresindeki kuralları oku ve uy."
 
 ---

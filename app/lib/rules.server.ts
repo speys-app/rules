@@ -1,9 +1,9 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Marked } from "marked";
 
 /**
- * `ui-rules.md` is the source: Claude reads it as it is, the site is drawn from it. A line `<!-- example: <id> -->`
+ * `rules/<name>.md` is the source: Claude reads it as it is, the site is drawn from it (`/<name>`, raw file `/<name>.md`). A line `<!-- example: <id> -->`
  * between blocks places a live example (`components/examples.tsx`) there; on GitHub and for Claude it is invisible.
  */
 export type Block = { kind: "html"; html: string } | { kind: "example"; id: string };
@@ -43,8 +43,10 @@ function toBlocks(md: string): Block[] {
   return blocks;
 }
 
-export async function loadRules(): Promise<Rules> {
-  const md = await readFile(join(process.cwd(), "ui-rules.md"), "utf8");
+const DIR = join(process.cwd(), "rules");
+
+export async function loadRules(name: string): Promise<Rules> {
+  const md = await readFile(join(DIR, `${name}.md`), "utf8");
   const [head, ...rest] = md.split(/^## /m);
   const title = head.match(/^# (.+)$/m)?.[1] ?? "Arayüz kuralları";
   const intro = toBlocks(head.replace(/^# .+$/m, "").replace(/^---\s*$/gm, ""));
@@ -58,4 +60,17 @@ export async function loadRules(): Promise<Rules> {
     };
   });
   return { title, intro, sections };
+}
+
+/** Every rule set for the index: its address, title and first sentence. */
+export async function listRuleSets() {
+  const files = (await readdir(DIR)).filter((f) => f.endsWith(".md")).sort();
+  return Promise.all(
+    files.map(async (f) => {
+      const md = await readFile(join(DIR, f), "utf8");
+      const title = md.match(/^# (.+)$/m)?.[1] ?? f;
+      const summary = md.replace(/^# .+$/m, "").trim().split(/\n\s*\n/)[0].replace(/\s+/g, " ").split(/(?<=\.)\s/)[0];
+      return { name: f.replace(/\.md$/, ""), title, summary };
+    }),
+  );
 }

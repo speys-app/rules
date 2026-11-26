@@ -1,6 +1,6 @@
-# Speys arayüz kuralları: çalışma kuralları
+# Speys kuralları: çalışma kuralları
 
-- Kaynak `ui-rules.md`; site (`app/`) onu build'de okur. Kural metni sitenin koduna yazılmaz.
+- Kaynak `rules/<ad>.md` (şimdilik `ui.md`; ileride `security`, `system`); site (`app/`) onları build'de okur, sayfa `/<ad>`, ham dosya `/<ad>.md`. Kural metni sitenin koduna yazılmaz.
 - Yeni kural: doğru bölüme, biçim "kural, kısa gerekçe, *(tarih, olay)*". Kişisel ya da müşteri verisi, iç yol yazılmaz:
   depo açık kaynak.
 - Örnek eklemek: `app/components/examples.tsx` → `EXAMPLES`'a `{ dont, dontNote, do, doNote }`, md'de kuralın altına

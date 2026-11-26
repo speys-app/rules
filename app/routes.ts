@@ -1,3 +1,4 @@
-import { type RouteConfig, index } from "@react-router/dev/routes";
+import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
-export default [index("routes/home.tsx")] satisfies RouteConfig;
+// One page per rule set in `rules/`: `/ui` now, later `/security`, `/system`. Add the route and the prerender entry.
+export default [index("routes/index.tsx"), route("ui", "routes/ui.tsx")] satisfies RouteConfig;

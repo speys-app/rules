@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Live "don't / do" pairs placed under a rule by `<!-- example: <id> -->` in `ui-rules.md`. They are real elements, not
+ * Live "don't / do" pairs placed under a rule by `<!-- example: <id> -->` in `rules/ui.md`. They are real elements, not
  * pictures: hover, press and open them. Each one shows only what its rule is about.
  */
 export function Example({ id }: { id: string }) {

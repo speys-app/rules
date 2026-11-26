@@ -1,12 +1,17 @@
-# Speys arayüz kuralları
+# Speys kuralları
 
-Speys'in, müşteri sitelerinin ve Speys'te çalışan herkesin arayüz kuralları: [ui.speys.site](https://ui.speys.site).
+Speys'te iş yapan herkesin ve Claude'un uyduğu kurallar: [rules.speys.site](https://rules.speys.site).
 
-- **Kaynak:** [`ui-rules.md`](ui-rules.md). Kurallar yalnızca burada yazılır; site bundan üretilir.
+| set | sayfa | kaynak |
+|---|---|---|
+| Arayüz | [rules.speys.site/ui](https://rules.speys.site/ui) | [`rules/ui.md`](rules/ui.md) |
+
+- **Kaynak** `rules/<ad>.md`. Kurallar yalnızca orada yazılır; site onlardan üretilir, ham dosya `rules.speys.site/<ad>.md`.
 - **Claude ile:** projenin `CLAUDE.md`'sine ya da isteme şu satırı ekle:
-  `Arayüz işinden önce https://ui.speys.site/ui-rules.md adresindeki kuralları oku ve uy.`
+  `Arayüz işinden önce https://rules.speys.site/ui.md adresindeki kuralları oku ve uy.`
 - **Canlı örnek:** kuralın altına `<!-- example: <id> -->` satırı, örneğin kendisi `app/components/examples.tsx`'te
   (`EXAMPLES`): bir "olmaz" ve bir "olur", gerçek öğelerle.
+- **Yeni set** (`/security`, `/system`…): `rules/<ad>.md`, `app/routes.ts`'e rota, `react-router.config.ts`'e prerender.
 - **Katkı:** yeni kural ya da düzeltme PR ile; biçim: kural, kısa gerekçe, tarih ve olay.
 
 ## Geliştirme
@@ -18,4 +23,4 @@ bun, React Router (statik prerender), Vite, Tailwind; yayın Cloudflare Workers 
 | `bun install` | bağımlılıklar |
 | `bun run dev` | önizleme, http://localhost:5480 |
 | `bun run typecheck` | tip denetimi |
-| `bun run deploy` | build + Cloudflare (ui.speys.site) |
+| `bun run deploy` | build + Cloudflare (rules.speys.site) |
