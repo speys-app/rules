@@ -1,0 +1,127 @@
+# Arayüz kuralları
+
+Speys'in, müşteri sitelerinin ve Speys'te çalışan herkesin arayüz işlerinde uyduğu genel kurallar. Uygulama, panel, landing,
+müşteri sitesi, video ve mağaza görseli için geçerli. Projeye özel ayrıntı (renk adları, bileşen yolları) projenin kendi
+kurallarında durur; çelişirse buradaki genel kural geçerlidir, ama ayrıntıyı proje verir.
+
+Her kural sahibinin bir kararından çıktı; tarihi ve olayı yanında. Yeni kural eklerken aynı biçimde: kural, kısa gerekçe, tarih.
+
+Bu dosya kaynaktır: [ui.speys.site](https://ui.speys.site) bundan üretilir, kuralların altına canlı "olmaz / olur" örnekleri
+koyar (`<!-- example: … -->` satırları). Claude'a vermek için: "Arayüz işinden önce https://ui.speys.site/ui-rules.md
+adresindeki kuralları oku ve uy."
+
+---
+
+## 1. Her şeyin bir yeri var
+
+- **Gösteren sayfa anlatır, form olmaz.** Bir şeyi gösteren sayfa onu okunur hâlde verir (ad, durum, sayılar, özet).
+  Düzenlemek ayrı iş: **Düzenle** düğmesi; açtığı yer büyüklüğüne göre pencere ya da ayrı sayfa. Değer açılışta giriş
+  kutusu olarak durmaz, kendi kendine (odak kaybında) kaydedilmez; **Kaydet / Vazgeç** ile önizlemeye dönülür.
+  *(16 Ekim 2026, TutorPlace Ayarlar: "hiçbir zaman kendi kendine düzenlenebilir alanlar olmayacak"; 26 Kasım 2026, Business Projeler.)*
+
+<!-- example: edit -->
+
+- **Kısa iş pencerede.** Düğmeyle açılan kısa iş (davet et, yeni ad, onay, bir kaydın küçük düzenlemesi) sayfanın içine
+  satır ya da kutu olarak gömülmez; pencere (popup, telefonda alttan çekmece) açılır. Soru da sonuç da (ör. davet
+  bağlantısı) pencerede. Sayfada yalnızca düğme durur. *(26 Kasım 2026: "ekranın içine gömülen şeyleri hiç sevmiyorum".)*
+
+<!-- example: popup -->
+
+- **Büyük iş kendi sayfasında.** Yeni kayıt formu, ayarlar, akışın bir sonraki adımı (form → sonuç, liste → ayrıntı,
+  giriş → takip) ayrı adreste açılır. Aynı adreste state ile tam ekran değiştirilmez: geri tuşu, paylaşılan bağlantı,
+  yenileme ve ölçüm ancak böyle doğru çalışır. Pencere, panel, sekme gibi sayfa içi katmanlar bunun dışında.
+  *(24 Kasım 2026, Speys Launch: "iki sayfayı tek URL'ye koymayı sevmiyorum hiç".)*
+- **Arama ayrı sayfada.** Uygulamanın genel araması liste sayfasının üstünde yazılan kutu değil, arama sayfasını açan
+  düğmedir. Düğme arama kutusu gibi görünür (büyüteç + "Film ya da dizi ara"); dokununca kendi adresi olan sayfa açılır
+  (`/search?q=`), kutu orada otomatik odaklanır, sonuçlar orada çıkar, arananlar adreste durur. Bir tablonun içinde yerinde
+  süzen kutu bunun dışında. *(26 Kasım 2026, Kolodyon Keşfet.)*
+
+<!-- example: search -->
+
+- **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
+  yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
+- **Tarayıcının kendi kutuları yok:** `alert()`, `confirm()`, `prompt()` kullanılmaz; projenin onay penceresi kullanılır.
+
+## 2. Görünüm: yapay zekâ işi gibi durmasın
+
+Aşağıdakiler "AI slop" görünümünün tipik işaretleri; kullanılmaz *(6-14 Kasım 2026, müşteri siteleri ve Semt)*:
+
+- Süs olarak **parıltı / yıldız ikonu** (✨, ✦, Phosphor `Sparkle`, Lucide `Sparkles`). Yerine anlamlı bir ikon ya da hiç ikon.
+- **El yazısı + sans** ikilisi (Caveat + Figtree gibi), kalın başlıkta renkli el yazısı vurgu. El yazısı yalnızca gerçekten
+  elle yazılan bir yüzeyde.
+- **Hap düğme**, **büyük harfli aralıklı küçük etiket** (`UPPERCASE tracking-widest`).
+- "Teknik görünsün" diye **daktilo yazısı** (IBM Plex Mono vb.) telefon numarasında, özellik satırında. Rakam hizası
+  gerekiyorsa aynı ailenin tablo rakamı.
+- **Koyu tema + tek büyük fotoğraf + degrade**; her bölümü "başlık + alt yazı + madde + telefon" kalıbına dökmek; renk blokları.
+- **Stok fotoğraf.** Konunun kendi nesneleri (tabela, bilet, kaşe, mesaj balonu, adisyon) ve gerçek ekranlar kullanılır.
+- Sert gölgeli çıkartma düğmeler, kalın beyaz çerçeveler, eğik pastel kareler, abartılı cam / parıltı efekti.
+
+Bunların yerine:
+
+- **Yazı tipi konunun malzemesinden seçilir** (sözlük için Literata, tahtadaki el yazısı için Square Peg). Adaylar Türkçe
+  harflerle yan yana basılıp bakılarak seçilir.
+- **Tek vurgu rengi**, düz dolu düğme. Yüzey sakin, renk az ve anlamlı.
+
+<!-- example: slop -->
+
+- **Kart ızgarası varsayılan değildir.** Fikri anlatan sayfada her fikre kendi çizimi (katman, zaman çizgisi, döngü, yol).
+- Markanın kendi logosu ve malzemesi (Speys'in, müşterinin) bu kuralların dışında: olduğu gibi kullanılır, dokunulmaz, sorulmaz.
+
+## 3. Ayrıntılar
+
+- **Hover renk değiştirmez.** Üzerine gelince en fazla hafif zemin tonu ya da çok az açılma; çerçeveli açık düğme dolu koyu
+  düğmeye dönmez, yazı rengi ve karakter aynı kalır. Kart ve satırın kenarlık rengi hover'da değişmez. *(14 Kasım 2026.)*
+
+<!-- example: hover -->
+
+- **Vurgu rengi kenarlıkta kullanılmaz.** Kart, düğme, rozet kenarlığı nötr. Bir kartı öne çıkarmanın sırası: dolu ikon
+  karosu, dolu eylem düğmesi, en son soluk dolgu. İstisna: seçili hücre gibi durum göstergesi. *(25 Eylül 2026.)*
+
+<!-- example: accent -->
+
+- **Tıklanan her şeyde el imleci.** Tıklanan öğe `<button>` (ya da bağlantı) olur; `onClick` alan `div` yazılmaz, yazıldıysa
+  `cursor-pointer`. Pasif düğme `disabled`. *(29 Eylül 2026.)*
+- **Sekme şeridi tam genişlik olmaz**, içeriği kadar.
+- **Kutular sınırlı genişlikte ve ortalı:** geniş ekranda seçenekler, kartlar, pencereler uzamaz.
+- **Seçili sekme belli olur.** Koyu zeminde yalnızca ışık yetmez: işaret çizgisi + belirgin yazı, ötekiler sönük. *(21 Kasım 2026.)*
+- **Logo bir kez.** Sitede logo yalnızca üst çubukta; alt bilgide ad düz yazıyla. *(11 Kasım 2026.)*
+- **Kişi kullanıcı adıyla görünür**, gerçek adıyla değil; gerçek ad yalnızca kullanıcı adı boşsa yedek. *(29 Eylül 2026.)*
+- **Ekrandaki metin koda yazılmaz**, çeviri dosyasına; tarih, sayı, para kullanıcının diline göre biçimlenir.
+
+## 4. Tema
+
+- **Koyu tema baştan düşünülür**, sonraya bırakılmaz; her yeni ekran iki temada da bakılarak bitirilir. Panellerde koyu iyi
+  bir varsayılan. "Göz yoruyor" denince ilk öneri koyu tema. *(15 ve 19 Kasım 2026.)*
+- Renkler sabit yazılmaz (`bg-white`, `text-gray-900`); projenin tema değişkenleri kullanılır, koyu tema kendiliğinden gelir.
+
+## 5. Seçiciler, ikonlar, profil
+
+- **Önemli seçicide stok ikon yok.** Kategori / tür / mod seçicisinde her seçenek kendi nesnesinin şeklinde (film şeridi,
+  televizyon, oynatıcı) ve içinde canlı veriden gerçek görsel; seçenekler birbirinden şekilce ayrılır, seçili olan kendi
+  renginde, ötekiler sönük. *(Kolodyon Tümü/Film/Dizi/Video seçicisi, 14 Kasım 2026: "güzel markalaştı".)*
+- **Yeni uygulama kendi ikonuyla gelir**, hazır kütüphane ikonuyla değil; mevcut ikonların diliyle çizilir.
+- **Profil ve kişisel pano cümle ve istatistik dizmez.** Gerçek nesneler (afiş, kapak, bilet, fotoğraf) ve ikon + sayı;
+  ayrıntı tıklayınca. Övünme gibi duran "en iyi setler", "2 yıldır…" cümleleri yok. *(6 Kasım 2026.)*
+
+## 6. Gerçek ekran, gerçek malzeme
+
+- **Landing ve ürün sayfası gerçek ekranla beslenir**, çizimle ya da elle kurulmuş "mock" ekranla değil. Görsel dil ürünün
+  kendi nesnesinden kurulur (menüde adisyon, özel derste kareli kâğıt). Kardeş sayfanın kalıbı kopyalanmaz; ortak olan dil
+  (renk, yazı, logo), düzen ekranın kendi işinden. *(2 ve 13 Kasım 2026.)*
+- **Telefon gerçek oranında** (~19.5:9), üstünde durum çubuğu, içinde uygulamanın gerçek ekranı, üst ve alt çubuğuyla.
+  Ekran kırpılıp oran bozulmaz. Video ve sitede aynı. *(7 ve 14 Kasım 2026: "telefon ölçeğini bozma hiçbir zaman".)*
+
+<!-- example: phone -->
+
+  - **Tanıtım ve mağaza görseli dolu olur.** Boş ya da sönük ekran yok; veri yoksa uygulamanın kendi bileşenleri uydurma
+  veriyle doldurulur. Her kare tek bir şeyi dolu gösterir; yarım telefonlar, aynı içeriği büyütüp tekrar eden kartlar yok.
+  *(5 Kasım 2026.)*
+- **Demo veri yalnızca test ortamına**, gerçek müşteri ya da kişi verisi görsele girmez.
+- **Var olan tasarım taşınırken aynen alınır.** Bir ekran başka bir ürüne taşınıyorsa oradaki yerleşim, kart, renk, metin
+  alınır; yeni bir görünüm uydurulmaz. *(11 Kasım 2026.)*
+
+## 7. Müşteri siteleri
+
+- **Teklif sayfasında sitenin üst çubuğu yok** (telefondaki alt hızlı erişim çubuğu da); alt bilgi kalır. Teklif kendi
+  başına bir belge. *(23 Kasım 2026.)*
+- Alt bilginin altında standart Speys şeridi; rozet ya da ürün reklamı yok.

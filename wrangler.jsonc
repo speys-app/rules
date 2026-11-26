@@ -1,0 +1,15 @@
+// Cloudflare Workers, static assets only: `react-router build` output (build/client) is published.
+// Address: ui.speys.site. Deploy (in this folder): `bun run deploy` (build, then wrangler).
+{
+  "name": "speys-ui-rules",
+  // speys.site is on the "Selim@speys.app's Account" account (like the customer previews).
+  "account_id": "66672b2c59577985ea9a830442dc79fa",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./build/client",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false,
+  "routes": [{ "pattern": "ui.speys.site", "zone_name": "speys.site", "custom_domain": true }]
+}

@@ -1,0 +1,342 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+/**
+ * Live "don't / do" pairs placed under a rule by `<!-- example: <id> -->` in `ui-rules.md`. They are real elements, not
+ * pictures: hover, press and open them. Each one shows only what its rule is about.
+ */
+export function Example({ id }: { id: string }) {
+  const example = EXAMPLES[id];
+  if (!example) return null;
+  return (
+    <figure className="example">
+      <div className="example-pair">
+        <Side kind="dont" note={example.dontNote}>{example.dont}</Side>
+        <Side kind="do" note={example.doNote}>{example.do}</Side>
+      </div>
+    </figure>
+  );
+}
+
+function Side({ kind, note, children }: { kind: "do" | "dont"; note: string; children: ReactNode }) {
+  return (
+    <div className={`example-side example-${kind}`}>
+      <div className="example-label">{kind === "do" ? "Olur" : "Olmaz"}</div>
+      <div className="example-stage">{children}</div>
+      <p className="example-note">{note}</p>
+    </div>
+  );
+}
+
+type Pair = { dont: ReactNode; dontNote: string; do: ReactNode; doNote: string };
+
+/** A small window over the example's stage, closed by its button, Escape or a click outside. */
+function Popup({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    ref.current?.querySelector("input")?.focus();
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="ex-overlay" onClick={onClose}>
+      <div ref={ref} className="ex-dialog" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
+        <div className="ex-dialog-title">{title}</div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function InviteDo() {
+  const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const close = () => {
+    setOpen(false);
+    setSent(false);
+  };
+  return (
+    <div className="ex-card">
+      <div className="ex-row">
+        <span className="ex-title">Kişiler</span>
+        <button type="button" className="ex-btn" onClick={() => setOpen(true)}>
+          Davet et
+        </button>
+      </div>
+      <PeopleList />
+      <Popup open={open} onClose={close} title="Davet et">
+        {sent ? (
+          <>
+            <p className="ex-muted">Bağlantı hazır, kopyalayıp gönder:</p>
+            <div className="ex-input ex-mono">speys.app/d/7f3k2</div>
+            <button type="button" className="ex-btn ex-btn-primary" onClick={close}>
+              Tamam
+            </button>
+          </>
+        ) : (
+          <>
+            <input className="ex-input" placeholder="Adı" />
+            <button type="button" className="ex-btn ex-btn-primary" onClick={() => setSent(true)}>
+              Bağlantı oluştur
+            </button>
+          </>
+        )}
+      </Popup>
+    </div>
+  );
+}
+
+function PeopleList() {
+  return (
+    <ul className="ex-list">
+      <li>elif</li>
+      <li>mert</li>
+    </ul>
+  );
+}
+
+function SettingsDo() {
+  const [editing, setEditing] = useState(false);
+  const [price, setPrice] = useState("750");
+  const [draft, setDraft] = useState(price);
+  return (
+    <div className="ex-card">
+      <div className="ex-row">
+        <span className="ex-title">Ders ücreti</span>
+        {!editing && (
+          <button
+            type="button"
+            className="ex-btn"
+            onClick={() => {
+              setDraft(price);
+              setEditing(true);
+            }}
+          >
+            Düzenle
+          </button>
+        )}
+      </div>
+      {editing ? (
+        <>
+          <input className="ex-input" value={draft} onChange={(e) => setDraft(e.target.value)} inputMode="numeric" />
+          <div className="ex-row ex-gap">
+            <button type="button" className="ex-btn" onClick={() => setEditing(false)}>
+              Vazgeç
+            </button>
+            <button
+              type="button"
+              className="ex-btn ex-btn-primary"
+              onClick={() => {
+                setPrice(draft);
+                setEditing(false);
+              }}
+            >
+              Kaydet
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="ex-value">{price} ₺ / saat</div>
+      )}
+    </div>
+  );
+}
+
+const SearchIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+);
+
+/** Search, drawn as what happens after typing, so the difference shows without touching it. */
+function SearchDont() {
+  return (
+    <div className="ex-card">
+      <div className="ex-url">/discover</div>
+      <div className="ex-searchbtn ex-typed">
+        <SearchIcon /> mobland<span className="ex-caret" />
+      </div>
+      <div className="ex-section">Sonuçlar</div>
+      <div className="ex-posters" aria-hidden>
+        <span className="ex-hit" />
+        <span className="ex-hit" />
+        <span />
+      </div>
+      <div className="ex-section">Popüler</div>
+      <div className="ex-posters ex-cut" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
+  );
+}
+
+function SearchDo() {
+  return (
+    <div className="ex-flow">
+      <div className="ex-card ex-mini">
+        <div className="ex-url">/discover</div>
+        <div className="ex-searchbtn ex-tap">
+          <SearchIcon /> Ara
+        </div>
+        <div className="ex-posters" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="ex-arrow" aria-hidden>→</div>
+      <div className="ex-card ex-mini">
+        <div className="ex-url">/search?q=mobland</div>
+        <div className="ex-row ex-gap-start">
+          <span className="ex-back">‹</span>
+          <div className="ex-searchbtn ex-typed ex-grow">mobland</div>
+        </div>
+        <div className="ex-posters" aria-hidden>
+          <span className="ex-hit" />
+          <span className="ex-hit" />
+          <span />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Both states at once: as it stands and with the pointer over it. */
+function HoverStates({ flip }: { flip: boolean }) {
+  return (
+    <div className="ex-card ex-center ex-states">
+      <div className="ex-state">
+        <button type="button" className="ex-btn">Yol tarifi</button>
+        <span className="ex-url">normal</span>
+      </div>
+      <div className="ex-state">
+        <button type="button" className={`ex-btn ${flip ? "ex-flipped" : "ex-toned"}`}>Yol tarifi</button>
+        <span className="ex-url">üzerine gelince</span>
+      </div>
+    </div>
+  );
+}
+
+const PeopleIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <circle cx="8" cy="8" r="3.5" />
+    <circle cx="16.5" cy="9" r="3" />
+    <path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6zM13 20c.2-2.4 1.2-4.3 3.5-4.3 2.6 0 4.5 2 4.5 4.3z" />
+  </svg>
+);
+
+const EXAMPLES: Record<string, Pair> = {
+  edit: {
+    dont: (
+      <div className="ex-card">
+        <span className="ex-title">Ders ücreti</span>
+        <input className="ex-input" defaultValue="750" />
+      </div>
+    ),
+    dontNote: "Açılışta kutu: göz atan kişi yanlışlıkla değiştirir, ekran form yığını gibi durur.",
+    do: <SettingsDo />,
+    doNote: "Önce okunur değer; Düzenle ile kutu, Kaydet / Vazgeç ile geri.",
+  },
+  popup: {
+    dont: (
+      <div className="ex-card">
+        <span className="ex-title">Kişiler</span>
+        <div className="ex-inline-form">
+          <input className="ex-input" placeholder="Adı" />
+          <button type="button" className="ex-btn">Davet et</button>
+        </div>
+        <PeopleList />
+      </div>
+    ),
+    dontNote: "Kısa iş sayfaya gömülü: listeyi iter, her zaman orada durur.",
+    do: <InviteDo />,
+    doNote: "Sayfada yalnızca düğme; soru da sonuç da pencerede.",
+  },
+  search: {
+    dont: <SearchDont />,
+    dontNote: "Yazınca sonuçlar Keşfet'in içine dökülür; adres hâlâ /discover, geri tuşu ya da paylaşılan bağlantı aramayı bilmez.",
+    do: <SearchDo />,
+    doNote: "Keşfet'te kutu gibi görünen düğme; dokununca arama kendi sayfasında, kendi adresinde açılır.",
+  },
+  slop: {
+    dont: (
+      <div className="ex-card ex-center">
+        <span className="ex-caps">YENİ ÖZELLİK</span>
+        <button type="button" className="ex-pill">
+          <span aria-hidden>✨</span> Hemen Başla
+        </button>
+      </div>
+    ),
+    dontNote: "Büyük harfli aralıklı etiket, hap düğme, süs parıltı: her yapay zekâ sayfasında aynı.",
+    do: (
+      <div className="ex-card ex-center">
+        <span className="ex-muted">Yeni: menüye fotoğraf</span>
+        <button type="button" className="ex-btn ex-btn-primary">
+          Menüyü aç
+        </button>
+      </div>
+    ),
+    doNote: "Düz etiket, düz dolu düğme, ne yaptığını söyleyen metin.",
+  },
+  hover: {
+    dont: <HoverStates flip />,
+    dontNote: "Üzerine gelince düğme başka bir düğmeye dönüşüyor.",
+    do: <HoverStates flip={false} />,
+    doNote: "Üzerine gelince zemin hafifçe tonlanır, karakter aynı kalır.",
+  },
+  accent: {
+    dont: (
+      <div className="ex-card ex-accent-border">
+        <div className="ex-row ex-gap-start">
+          <span className="ex-tile ex-tile-soft">
+            <PeopleIcon />
+          </span>
+          <span className="ex-title">Birlikte oyna</span>
+        </div>
+      </div>
+    ),
+    dontNote: "Renkli çerçeve kartı listeden koparır, seçili ya da hata gibi okunur.",
+    do: (
+      <div className="ex-card">
+        <div className="ex-row ex-gap-start">
+          <span className="ex-tile">
+            <PeopleIcon />
+          </span>
+          <span className="ex-title">Birlikte oyna</span>
+        </div>
+      </div>
+    ),
+    doNote: "Kenarlık nötr; öne çıkaran dolu ikon karosu.",
+  },
+  phone: {
+    dont: (
+      <div className="ex-center ex-tall">
+        <div className="ex-phone ex-phone-squat">
+          <div className="ex-phone-screen" />
+        </div>
+      </div>
+    ),
+    dontNote: "Bodur telefon, durum çubuğu yok, ekran kırpılmış.",
+    do: (
+      <div className="ex-center ex-tall">
+        <div className="ex-phone">
+          <div className="ex-phone-screen">
+            <div className="ex-status">
+              <span>9:41</span>
+              <span className="ex-island" />
+              <span>●●●</span>
+            </div>
+            <div className="ex-appbar" />
+            <div className="ex-tabbar" />
+          </div>
+        </div>
+      </div>
+    ),
+    doNote: "Gerçek oran (~19.5:9), durum çubuğu, uygulamanın üst ve alt çubuğu.",
+  },
+};
