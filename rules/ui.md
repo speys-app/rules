@@ -114,6 +114,10 @@ Bunların yerine:
 - **Landing ve ürün sayfası gerçek ekranla beslenir**, çizimle ya da elle kurulmuş "mock" ekranla değil. Görsel dil ürünün
   kendi nesnesinden kurulur (menüde adisyon, özel derste kareli kâğıt). Kardeş sayfanın kalıbı kopyalanmaz; ortak olan dil
   (renk, yazı, logo), düzen ekranın kendi işinden. *(2 ve 13 Kasım 2026.)*
+- **Uygulamanın landing'i uygulamanın kendisine benzer.** Renkleri, yazısı, kartları, ikonları uygulamanınki; sayfaya özel
+  bir "tanıtım kişiliği" (uygulamada olmayan renkler, süs nesneleri, çıkartmalar) uydurulmaz. Marka işareti logo ve ad.
+  Anlatılan, uygulamada bugün olan özellikler; uydurma senaryo ya da kişi değil, gelecek olan "yakında" diye ayrılır.
+  *(27 Kasım 2026, Semt: tabela, kaşe, bilet ve sohbet balonlu sayfa "tasarım dilini tamamen unut", "çok gereksiz".)*
 - **Telefon gerçek oranında** (~19.5:9), üstünde durum çubuğu, içinde uygulamanın gerçek ekranı, üst ve alt çubuğuyla.
   Ekran kırpılıp oran bozulmaz. Video ve sitede aynı. *(7 ve 14 Kasım 2026: "telefon ölçeğini bozma hiçbir zaman".)*
 
