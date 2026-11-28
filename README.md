@@ -5,13 +5,14 @@ Speys'te iş yapan herkesin ve Claude'un uyduğu kurallar: [rules.speys.site](ht
 | set | sayfa | kaynak |
 |---|---|---|
 | Arayüz | [rules.speys.site/ui](https://rules.speys.site/ui) | [`rules/ui.md`](rules/ui.md) |
+| Sistem (adlandırma, uygulamalar arası sözleşmeler) | [rules.speys.site/system](https://rules.speys.site/system) | [`rules/system.md`](rules/system.md) |
 
 - **Kaynak** `rules/<ad>.md`. Kurallar yalnızca orada yazılır; site onlardan üretilir, ham dosya `rules.speys.site/<ad>.md`.
 - **Claude ile:** projenin `CLAUDE.md`'sine ya da isteme şu satırı ekle:
   `Arayüz işinden önce https://rules.speys.site/ui.md adresindeki kuralları oku ve uy.`
 - **Canlı örnek:** kuralın altına `<!-- example: <id> -->` satırı, örneğin kendisi `app/components/examples.tsx`'te
   (`EXAMPLES`): bir "olmaz" ve bir "olur", gerçek öğelerle.
-- **Yeni set** (`/security`, `/system`…): `rules/<ad>.md`, `app/routes.ts`'e rota, `react-router.config.ts`'e prerender.
+- **Yeni set** (`/security`…): `rules/<ad>.md`, `app/routes/<ad>.tsx` (`RuleSetPage`), `app/routes.ts`'e rota, `react-router.config.ts`'e prerender.
 - **Katkı:** yeni kural ya da düzeltme PR ile; biçim: kural, kısa gerekçe, tarih ve olay.
 
 ## Geliştirme

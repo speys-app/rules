@@ -1,8 +1,6 @@
 import type { Route } from "./+types/ui";
-import { loadRules, type Block } from "../lib/rules.server";
-import { Example } from "../components/examples";
-
-const REPO = "https://github.com/speys-app/rules";
+import { loadRules } from "../lib/rules.server";
+import { RuleSetPage } from "../components/RuleSetPage";
 
 export async function loader() {
   return loadRules("ui");
@@ -16,59 +14,8 @@ export const meta: Route.MetaFunction = () => [
   },
 ];
 
-function Blocks({ blocks }: { blocks: Block[] }) {
-  return blocks.map((b, i) =>
-    b.kind === "example" ? <Example key={i} id={b.id} /> : <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: b.html }} />,
-  );
-}
-
-export default function Home({ loaderData }: Route.ComponentProps) {
-  const { title, intro, sections } = loaderData;
+export default function Ui({ loaderData }: Route.ComponentProps) {
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-in">
-          <a href="/" className="brand">
-            <img src="/favicon.svg" alt="Speys" width={28} height={28} />
-            <span>Kurallar</span>
-          </a>
-          <nav className="toplinks">
-            <a href="/ui.md">Markdown</a>
-            <a href={REPO}>GitHub</a>
-          </nav>
-        </div>
-      </header>
-
-      <div className="layout">
-        <aside className="toc" aria-label="Bölümler">
-          <ol>
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.title.replace(/^\d+\.\s*/, "")}</a>
-              </li>
-            ))}
-          </ol>
-        </aside>
-
-        <main className="page">
-          <h1>{title}</h1>
-          <Blocks blocks={intro} />
-          <div className="for-claude">
-            <p>
-              Claude'a vermek için: <code>Arayüz işinden önce https://rules.speys.site/ui.md adresindeki kuralları oku ve uy.</code>
-            </p>
-          </div>
-          {sections.map((s) => (
-            <section key={s.id} id={s.id}>
-              <h2>{s.title}</h2>
-              <Blocks blocks={s.blocks} />
-            </section>
-          ))}
-          <footer className="foot">
-            Speys · Kaynak <a href={REPO}>GitHub</a>'da, açık kaynak. Yeni kural önerisi için PR aç.
-          </footer>
-        </main>
-      </div>
-    </>
+    <RuleSetPage name="ui" rules={loaderData} claudeLine="Arayüz işinden önce https://rules.speys.site/ui.md adresindeki kuralları oku ve uy." />
   );
 }

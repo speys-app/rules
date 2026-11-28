@@ -232,10 +232,25 @@ function SheetDemo({ anywhere }: { anywhere: boolean }) {
     if (d.mode === "none") {
       if (Math.abs(dy) < 4) return;
       const full = d.y0 <= SNAPS[0];
-      d.mode = !full || (d.scroll0 <= 0 && dy > 0) ? "sheet" : "scroll";
+      // Content first: scrolled content, swiped down, goes back to its top before the sheet moves.
+      d.mode = d.scroll0 > 0 && dy > 0 ? "scroll" : !full ? "sheet" : "scroll";
     }
-    if (d.mode === "sheet") setY(Math.min(SNAPS[2], Math.max(SNAPS[0], d.y0 + dy)));
-    else if (body.current) body.current.scrollTop = d.scroll0 - dy;
+    if (d.mode === "scroll" && body.current) {
+      const target = d.scroll0 - dy;
+      if (target > 0) {
+        body.current.scrollTop = target;
+        return;
+      }
+      body.current.scrollTop = 0;
+      if (dy > 0) {
+        // Top reached: the rest of the swipe moves the sheet.
+        d.mode = "sheet";
+        d.start = e.clientY + target;
+        d.y0 = y;
+      }
+      return;
+    }
+    if (d.mode === "sheet") setY(Math.min(SNAPS[2], Math.max(SNAPS[0], d.y0 + e.clientY - d.start)));
   };
   const end = () => {
     const d = drag.current;

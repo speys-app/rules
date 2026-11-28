@@ -4,5 +4,5 @@ import type { Config } from "@react-router/dev/config";
 // `rules/*.md` are read in the loader during the build; the browser gets only the rendered page.
 export default {
   ssr: false,
-  prerender: ["/", "/ui"],
+  prerender: ["/", "/ui", "/system"],
 } satisfies Config;

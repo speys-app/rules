@@ -85,8 +85,10 @@ Bunların yerine:
 - **Bottom sheet her yerinden sürüklenir.** Telefonda alttan açılan katman (adı bottom sheet; "çekmece", "modal" denmez)
   yalnızca üstteki tutamaktan değil, içeriğin her yerinden çekilir. Tam açık değilken yukarı ya da aşağı kaydırmak içeriği
   değil sheet'i taşır, en üste kadar; tam açıkken aynı hareket içeriği kaydırır; içerik en baştayken aşağı çekmek sheet'i
-  indirir. Yana kaydırılan şeritler (fotoğraf, çip satırı) bozulmaz; bırakınca hızına göre en yakın duruşa oturur.
-  *(28 Kasım 2026, Semt mekan sheet'i: "sadece üstteki kulakçıktan kaydırabiliyorum"; Google Maps'teki gibi.)*
+  indirir. Sheet tam açık değilken içeriği aşağı kaydırılmışsa, aşağı çekmek önce içeriği en başa kaydırır, sheet
+  ondan sonra iner (aynı hareketin içinde). Yana kaydırılan şeritler (fotoğraf, çip satırı) bozulmaz; bırakınca hızına
+  göre en yakın duruşa oturur. *(28 Kasım 2026, Semt mekan sheet'i: "sadece üstteki kulakçıktan kaydırabiliyorum";
+  "önce içerik üste doğru kaymalı, sonra sheet oynamalı"; Google Maps'teki gibi.)*
 
 <!-- example: sheet -->
 
