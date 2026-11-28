@@ -41,6 +41,9 @@ adresindeki kuralları oku ve uy."
 - **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
   yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
 - **Tarayıcının kendi kutuları yok:** `alert()`, `confirm()`, `prompt()` kullanılmaz; projenin onay penceresi kullanılır.
+- **Tarayıcının kendi seçim kutusu da yok.** Ham `<select>` her işletim sisteminde başka ve ürüne yabancı görünür; projenin
+  kendi seçim bileşeni kullanılır: kutu ve açılan liste ürünün renklerinde, seçili seçenek işaretli, klavyeyle gezilir.
+  *(28 Kasım 2026, Business menü tablosu: "çok çirkin", "bize özgü bir şey".)*
 
 ## 2. Görünüm: yapay zekâ işi gibi durmasın
 
