@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 /**
  * Live "don't / do" pairs placed under a rule by `<!-- example: <id> -->` in `rules/ui.md`. They are real elements, not
@@ -206,6 +206,75 @@ function SearchDo() {
   );
 }
 
+/**
+ * A bottom sheet over a map, dragged with the pointer (mouse or finger). `anywhere`: the rule's way, the sheet moves from
+ * any point on it while not fully open, scrolls when fully open, and comes down when pulled from the top of its content.
+ * Without it, only the handle moves it.
+ */
+function SheetDemo({ anywhere }: { anywhere: boolean }) {
+  const SNAPS = [10, 104, 186] as const;
+  const [y, setY] = useState<number>(SNAPS[1]);
+  const [settling, setSettling] = useState(true);
+  const body = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ start: number; y0: number; scroll0: number; mode: "none" | "sheet" | "scroll" } | null>(null);
+
+  const begin = (e: ReactPointerEvent, fromHandle: boolean) => {
+    if (!fromHandle && !anywhere) return;
+    e.stopPropagation();
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    drag.current = { start: e.clientY, y0: y, scroll0: body.current?.scrollTop ?? 0, mode: fromHandle ? "sheet" : "none" };
+    setSettling(false);
+  };
+  const move = (e: ReactPointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dy = e.clientY - d.start;
+    if (d.mode === "none") {
+      if (Math.abs(dy) < 4) return;
+      const full = d.y0 <= SNAPS[0];
+      d.mode = !full || (d.scroll0 <= 0 && dy > 0) ? "sheet" : "scroll";
+    }
+    if (d.mode === "sheet") setY(Math.min(SNAPS[2], Math.max(SNAPS[0], d.y0 + dy)));
+    else if (body.current) body.current.scrollTop = d.scroll0 - dy;
+  };
+  const end = () => {
+    const d = drag.current;
+    drag.current = null;
+    setSettling(true);
+    if (d?.mode === "sheet") setY((at) => SNAPS.reduce((best, s) => (Math.abs(s - at) < Math.abs(best - at) ? s : best)));
+  };
+
+  return (
+    <div className="ex-center">
+      <div className="ex-sheet-screen">
+        <div className="ex-sheet-map" />
+        <div
+          className="ex-sheet"
+          style={{ transform: `translateY(${y}px)`, transition: settling ? "transform 0.25s ease-out" : "none" }}
+          onPointerDown={(e) => begin(e, false)}
+          onPointerMove={move}
+          onPointerUp={end}
+          onPointerCancel={end}
+        >
+          <div className="ex-sheet-handle" onPointerDown={(e) => begin(e, true)}>
+            <span />
+          </div>
+          <div className="ex-sheet-title">Köşe Kahvecisi</div>
+          <div ref={body} className="ex-sheet-body">
+            {["Açık · 23.00'e kadar", "Kahve, tatlı, çalışma", "Wi-Fi, priz", "Bahçe", "Sessiz", "Kart geçer", "Otopark yok", "Hafta sonu kahvaltı"].map(
+              (line) => (
+                <div key={line} className="ex-sheet-row">
+                  {line}
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Both states at once: as it stands and with the pointer over it. */
 function HoverStates({ flip }: { flip: boolean }) {
   return (
@@ -312,6 +381,12 @@ const EXAMPLES: Record<string, Pair> = {
       </div>
     ),
     doNote: "Kenarlık nötr; öne çıkaran dolu ikon karosu.",
+  },
+  sheet: {
+    dont: <SheetDemo anywhere={false} />,
+    dontNote: "Yalnızca üstteki tutamaktan çekiliyor; içeriğin üstünden sürükleyince hiçbir şey olmuyor.",
+    do: <SheetDemo anywhere />,
+    doNote: "Her yerinden: tam açık değilken sheet'i taşır, tam açıkken içerik kayar, en baştan aşağı çekince iner.",
   },
   phone: {
     dont: (

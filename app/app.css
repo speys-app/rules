@@ -673,3 +673,63 @@ button {
   color: var(--muted);
   line-height: 1.5;
 }
+
+/* Bottom sheet example: a phone-sized screen, a map behind, the sheet dragged over it */
+.ex-sheet-screen {
+  position: relative;
+  width: 11.5rem;
+  height: 15rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.ex-sheet-map {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 46%, var(--border) 46% 50%, transparent 50%),
+    linear-gradient(20deg, transparent 60%, var(--border) 60% 63%, transparent 63%),
+    var(--surface-2);
+}
+.ex-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px 14px 0 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  touch-action: none;
+  user-select: none;
+}
+.ex-sheet-handle {
+  display: flex;
+  justify-content: center;
+  padding: 7px 0 6px;
+  cursor: grab;
+}
+.ex-sheet-handle span {
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--muted);
+  opacity: 0.6;
+}
+.ex-sheet-title {
+  padding: 0 0.7rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.ex-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 0.7rem 6rem;
+}
+.ex-sheet-row {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+}

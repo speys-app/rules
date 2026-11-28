@@ -22,7 +22,7 @@ adresindeki kuralları oku ve uy."
 <!-- example: edit -->
 
 - **Kısa iş pencerede.** Düğmeyle açılan kısa iş (davet et, yeni ad, onay, bir kaydın küçük düzenlemesi) sayfanın içine
-  satır ya da kutu olarak gömülmez; pencere (popup, telefonda alttan çekmece) açılır. Soru da sonuç da (ör. davet
+  satır ya da kutu olarak gömülmez; pencere (popup, telefonda bottom sheet) açılır. Soru da sonuç da (ör. davet
   bağlantısı) pencerede. Sayfada yalnızca düğme durur. *(26 Kasım 2026: "ekranın içine gömülen şeyleri hiç sevmiyorum".)*
 
 <!-- example: popup -->
@@ -81,6 +81,14 @@ Bunların yerine:
   karosu, dolu eylem düğmesi, en son soluk dolgu. İstisna: seçili hücre gibi durum göstergesi. *(25 Eylül 2026.)*
 
 <!-- example: accent -->
+
+- **Bottom sheet her yerinden sürüklenir.** Telefonda alttan açılan katman (adı bottom sheet; "çekmece", "modal" denmez)
+  yalnızca üstteki tutamaktan değil, içeriğin her yerinden çekilir. Tam açık değilken yukarı ya da aşağı kaydırmak içeriği
+  değil sheet'i taşır, en üste kadar; tam açıkken aynı hareket içeriği kaydırır; içerik en baştayken aşağı çekmek sheet'i
+  indirir. Yana kaydırılan şeritler (fotoğraf, çip satırı) bozulmaz; bırakınca hızına göre en yakın duruşa oturur.
+  *(28 Kasım 2026, Semt mekan sheet'i: "sadece üstteki kulakçıktan kaydırabiliyorum"; Google Maps'teki gibi.)*
+
+<!-- example: sheet -->
 
 - **Tıklanan her şeyde el imleci.** Tıklanan öğe `<button>` (ya da bağlantı) olur; `onClick` alan `div` yazılmaz, yazıldıysa
   `cursor-pointer`. Pasif düğme `disabled`. *(29 Eylül 2026.)*
