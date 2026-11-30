@@ -38,6 +38,9 @@ adresindeki kuralları oku ve uy."
 
 <!-- example: search -->
 
+- **Aynı öğe aynı ekranda iki kez gösterilmez.** Listede ya da panoda duran bir kaydı "öne çıkar" diye üstte ayrı bir
+  kartta tekrarlamak yok; öne çıkarmak gerekiyorsa listenin kendisinde (etiket, sıra, filtre). *(30 Kasım 2026, panodaki
+  işlerin üstte "Senden beklenen" kartında da gösterilmesi.)*
 - **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
   yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
 - **Tarayıcının kendi kutuları yok:** `alert()`, `confirm()`, `prompt()` kullanılmaz; projenin onay penceresi kullanılır.
@@ -53,6 +56,8 @@ Aşağıdakiler "AI slop" görünümünün tipik işaretleri; kullanılmaz *(6-1
 - **El yazısı + sans** ikilisi (Caveat + Figtree gibi), kalın başlıkta renkli el yazısı vurgu. El yazısı yalnızca gerçekten
   elle yazılan bir yüzeyde.
 - **Hap düğme**, **büyük harfli aralıklı küçük etiket** (`UPPERCASE tracking-widest`).
+- **Kelimeyi bölüp yarısını vurgu rengine boyamak** (KA**SA**, Speys**Plan**): başlık ya da ad tek renk yazılır; vurgu rengi
+  ikonda ya da düğmede kalır. *(30 Kasım 2026, Kasa başlığı.)*
 - "Teknik görünsün" diye **daktilo yazısı** (IBM Plex Mono vb.) telefon numarasında, özellik satırında. Rakam hizası
   gerekiyorsa aynı ailenin tablo rakamı.
 - **Koyu tema + tek büyük fotoğraf + degrade**; her bölümü "başlık + alt yazı + madde + telefon" kalıbına dökmek; renk blokları.
