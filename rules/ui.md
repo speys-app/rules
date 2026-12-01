@@ -124,6 +124,10 @@ Bunların yerine:
   televizyon, oynatıcı) ve içinde canlı veriden gerçek görsel; seçenekler birbirinden şekilce ayrılır, seçili olan kendi
   renginde, ötekiler sönük. *(Kolodyon Tümü/Film/Dizi/Video seçicisi, 14 Kasım 2026: "güzel markalaştı".)*
 - **Yeni uygulama kendi ikonuyla gelir**, hazır kütüphane ikonuyla değil; mevcut ikonların diliyle çizilir.
+- **Ayrı ürünün logosu ürün logosudur, uygulama ikonu değil.** Renkli zeminde düz çizilmiş genel nesne (cüzdan, takvim,
+  ev) yetmez: koyu karo üstünde konunun gerçek malzemesinden bir nesne (deri, cam, kâğıt; ışığı ve dokusu olan) ve
+  mümkünse adın kendi hikâyesi. Küçük boyutta (sekme ikonu) da okunmalı. *(1 Aralık 2026, Bütçe: indigo zeminde cüzdan
+  ikonu "uygulamalar gibi değil, ürün gibi olsun" denerek değişti; Hane, Kolodyon, Fosfor örnek.)*
 - **Profil ve kişisel pano cümle ve istatistik dizmez.** Gerçek nesneler (afiş, kapak, bilet, fotoğraf) ve ikon + sayı;
   ayrıntı tıklayınca. Övünme gibi duran "en iyi setler", "2 yıldır…" cümleleri yok. *(6 Kasım 2026.)*
 
