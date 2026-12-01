@@ -24,6 +24,8 @@ adresindeki kuralları oku ve uy."
 - **Kısa iş pencerede.** Düğmeyle açılan kısa iş (davet et, yeni ad, onay, bir kaydın küçük düzenlemesi) sayfanın içine
   satır ya da kutu olarak gömülmez; pencere (popup, telefonda bottom sheet) açılır. Soru da sonuç da (ör. davet
   bağlantısı) pencerede. Sayfada yalnızca düğme durur. *(26 Kasım 2026: "ekranın içine gömülen şeyleri hiç sevmiyorum".)*
+  Tek seferlik iş (davet oluştur, onayla) ortada pencerede açılır, yan pencerede değil; yan pencere bir kaydın kendisi
+  içindir (ayrıntısı, yetkisi). *(1 Aralık 2026: "onay popup'ları sağ panelde açılmasın, tek seferlik şey popup olsun".)*
 
 <!-- example: popup -->
 
@@ -43,6 +45,12 @@ adresindeki kuralları oku ve uy."
   işlerin üstte "Senden beklenen" kartında da gösterilmesi.)*
 - **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
   yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
+- **Düzenleme yerinde açılmaz.** Listedeki bir kaydı düzenlemek (ürün, şube, sipariş, ayar) satırı forma çevirmez,
+  listenin üstünde ya da kartın içinde form kutusu açmaz. Masaüstünde sağdan panel, telefonda bottom sheet ya da tam
+  ekran. Panel önce kaydı okur; **Düzenle** aynı panelde forma döner, **Kaydet / Vazgeç** okumaya geri getirir. Yeni kayıt
+  da aynı panelde. Var olan bir ekranda yerinde açılan düzenleme görülürse genişletilmez, panele çevrilir.
+  *(1 Aralık 2026, Business Kurumsal Satış: ürün formu listenin içinde büyütüldü; "inline açılan düzenleme istemiyorum
+  demiştim".)*
 - **Geri tuşu uygulamanın içinde bir yığındır.** Alt uygulamada geri, gelinen sayfaya adım adım döner; uygulamanın kendi
   ana sayfasına varmadan uygulamadan çıkmaz. Sayfaya doğrudan gelindiyse geri önce uygulamanın ana sayfasına, ana
   sayfadayken üst uygulamaya (Speys) gider. Başka bir sekmeden ana sayfaya uğramadan dışarı atmak yok.
@@ -123,6 +131,9 @@ Bunların yerine:
 - **Koyu tema baştan düşünülür**, sonraya bırakılmaz; her yeni ekran iki temada da bakılarak bitirilir. Panellerde koyu iyi
   bir varsayılan. "Göz yoruyor" denince ilk öneri koyu tema. *(15 ve 19 Kasım 2026.)*
 - Renkler sabit yazılmaz (`bg-white`, `text-gray-900`); projenin tema değişkenleri kullanılır, koyu tema kendiliğinden gelir.
+- **Koyu temada beyaz vurgu yok.** Seçili seçenek beyaz çerçeveyle, ana düğme beyaz dolguyla gösterilmez (metin
+  renginin tersine çevrilmiş hali koyuda beyaz parlar). Seçili hal hafif ton + projenin vurgu rengi (işaret, nokta), ana
+  düğme vurgu renginde. *(1 Aralık 2026: "beyaz light şeyi sevmem".)*
 
 ## 5. Seçiciler, ikonlar, profil
 
