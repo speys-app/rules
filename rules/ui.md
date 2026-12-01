@@ -43,6 +43,12 @@ adresindeki kuralları oku ve uy."
   işlerin üstte "Senden beklenen" kartında da gösterilmesi.)*
 - **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
   yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
+- **Geri tuşu uygulamanın içinde bir yığındır.** Alt uygulamada geri, gelinen sayfaya adım adım döner; uygulamanın kendi
+  ana sayfasına varmadan uygulamadan çıkmaz. Sayfaya doğrudan gelindiyse geri önce uygulamanın ana sayfasına, ana
+  sayfadayken üst uygulamaya (Speys) gider. Başka bir sekmeden ana sayfaya uğramadan dışarı atmak yok.
+  *(1 Aralık 2026, Bütçe: "ana sayfasına dönmeden bir anda o geçmişe gitmemeliyiz".)*
+- **Uygulama seçici yok.** Alt uygulamanın başlığında uygulamalar arası geçiş menüsü olmaz; başlıkta yalnızca logo ve ad.
+  Uygulamalar arası geçiş ana uygulamanın ana sayfasından. *(1 Aralık 2026: "uygulama seçtirme şeyine hiçbir yerde gerek yok".)*
 - **Tarayıcının kendi kutuları yok:** `alert()`, `confirm()`, `prompt()` kullanılmaz; projenin onay penceresi kullanılır.
 - **Tarayıcının kendi seçim kutusu da yok.** Ham `<select>` her işletim sisteminde başka ve ürüne yabancı görünür; projenin
   kendi seçim bileşeni kullanılır: kutu ve açılan liste ürünün renklerinde, seçili seçenek işaretli, klavyeyle gezilir.
