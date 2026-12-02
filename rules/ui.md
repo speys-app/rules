@@ -162,6 +162,13 @@ Bunların yerine:
 - **Önemli seçicide stok ikon yok.** Kategori / tür / mod seçicisinde her seçenek kendi nesnesinin şeklinde (film şeridi,
   televizyon, oynatıcı) ve içinde canlı veriden gerçek görsel; seçenekler birbirinden şekilce ayrılır, seçili olan kendi
   renginde, ötekiler sönük. *(Kolodyon Tümü/Film/Dizi/Video seçicisi, 14 Kasım 2026: "güzel markalaştı".)*
+- **Seçici her ekranda büyük durmaz.** Görselli seçici yalnızca seçerken görünür: başlıkta seçili olanın adı kendi
+  renginde ve açılır işaretiyle durur, dokununca görselli seçenekler pencerede (telefonda bottom sheet) açılır. Sürekli
+  üstte duran büyük şerit ilk ekranın üçte birini yer, aynı görselleri her gün yeniden gösterir. Birbirinden ayrı işler
+  (film, dizi, video) "Tümü" altında karıştırılmaz; "Tümü" yalnızca işe yaradığı ekranda (ör. "sırada ne var") olur,
+  ötekiler son seçilen türü gösterir; adı düz "Tümü"dür, türlerin adları renkli yan yana dizilmez (2 Aralık 2026:
+  "baya kötü oldu"). Seçim adreste durur (`?type=`). *(2 Aralık 2026, Kolodyon: "sürekli
+  bunu görmek ne kadar iyi bilemedim", "film dizi video arasında bambaşka şeyler"; "Tümü ana sayfada iş görür".)*
 - **Yeni uygulama kendi ikonuyla gelir**, hazır kütüphane ikonuyla değil; mevcut ikonların diliyle çizilir.
 - **Ayrı ürünün logosu ürün logosudur, uygulama ikonu değil.** Renkli zeminde düz çizilmiş genel nesne (cüzdan, takvim,
   ev) yetmez: koyu karo üstünde konunun gerçek malzemesinden bir nesne (deri, cam, kâğıt; ışığı ve dokusu olan) ve
