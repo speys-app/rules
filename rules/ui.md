@@ -33,6 +33,15 @@ adresindeki kuralları oku ve uy."
   giriş → takip) ayrı adreste açılır. Aynı adreste state ile tam ekran değiştirilmez: geri tuşu, paylaşılan bağlantı,
   yenileme ve ölçüm ancak böyle doğru çalışır. Pencere, panel, sekme gibi sayfa içi katmanlar bunun dışında.
   *(24 Kasım 2026, Speys Launch: "iki sayfayı tek URL'ye koymayı sevmiyorum hiç".)*
+- **Kişinin hesabı sağ üstte, işin ayarları altta.** Sağ üstteki düğme kişinin kendisidir (fotoğrafı; Hesabım açılır).
+  İşletmenin ya da çalışma alanının ayarları "İşletme Profili" gibi kendi adıyla alt çubukta (telefon) ya da kenar
+  çubuğunda durur; sağ üstte dişli olarak durmaz. *(2 Aralık 2026, Business: "sağ üstteki ayarlar mekânın ayarları, garip
+  oluyor; benim profilim sağ üstte olsun".)*
+- **Hesabı silmek göze batmaz.** Hesap sayfasının en altında küçük gri bağlantı; açılan pencerede kelime yazarak onay.
+  Çıkışın yanında kırmızı satır ya da kart olmaz. *(2 Aralık 2026: "hesabımı sil neden bu kadar kolayda".)*
+- **Giriş tek ekran, girişliyken onun hâli.** Başka bir uygulamanın "X ile giriş"i, kişi zaten girişliyse ayrı bir onay
+  sayfası açmaz: aynı giriş ekranı "Hesabını seç" hâline geçer (hesabın satırı, "Başka hesapla gir"), Google'ın hesap
+  seçicisi gibi. *(2 Aralık 2026: "normal giriş ekranından farklı olmasın, zaten girişliyse bir state gibi olsun".)*
 - **Arama ayrı sayfada.** Uygulamanın genel araması liste sayfasının üstünde yazılan kutu değil, arama sayfasını açan
   düğmedir. Düğme arama kutusu gibi görünür (büyüteç + "Film ya da dizi ara"); dokununca kendi adresi olan sayfa açılır
   (`/search?q=`), kutu orada otomatik odaklanır, sonuçlar orada çıkar, arananlar adreste durur. Bir tablonun içinde yerinde
@@ -115,6 +124,14 @@ Bunların yerine:
   "önce içerik üste doğru kaymalı, sonra sheet oynamalı"; Google Maps'teki gibi.)*
 
 <!-- example: sheet -->
+
+- **Giriş formu şifre yöneticisine açık ve sade.** E-posta ve şifre alanında `name`, `id` ve doğru `autocomplete`
+  (girişte `username` / `current-password`, kayıtta `email` / `new-password`), alanlar gerçek bir `<form>` içinde, gönderme
+  düğmesi `type="submit"`: tarayıcı kayıtlı şifreyi doldurur, kayıtta güçlü şifre önerir. Formun üstüne düğmenin söylediğini
+  tekrarlayan başlık konmaz. Giriş mi kayıt mı ilk bakışta belli olur: formun üstünde iki seçenekli geçiş (Giriş yap |
+  Hesap oluştur), altta küçük "Kayıt ol" bağlantısı değil. "Şifremi unuttum" şifrenin altında küçük satır, öteki giriş
+  yolları üstte geri okuyla. *(2 Aralık 2026, ortak giriş sayfası: Google şifre önermiyordu, altta alt alta üç bağlantı
+  "çok fazla", "giriş yaptığım çok belli değil, kayıt ol çok belirsiz".)*
 
 - **Tıklanan her şeyde el imleci.** Tıklanan öğe `<button>` (ya da bağlantı) olur; `onClick` alan `div` yazılmaz, yazıldıysa
   `cursor-pointer`. Pasif düğme `disabled`. *(29 Eylül 2026.)*
