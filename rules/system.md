@@ -28,3 +28,23 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
   ad bir sözleşmedir: sonradan değiştirmek onu kullanan her uygulamayı kırar.
   *(28 Kasım 2026, Speys SDK: engelleme `useEngelleme` / `engelle` / `engeliKaldir` olarak dışarı açılmıştı, düzeltildi:
   `useBlocking` → `block` / `unblock`.)*
+
+## 2. Telefon uygulamaları
+
+- **Android SDK sürümleri Play'in istediği yerde.** Her Capacitor uygulamasında `android/variables.gradle`:
+  `minSdkVersion = 24` (ya da daha yüksek), `compileSdkVersion` ve `targetSdkVersion` = Play'in bugün istediği en düşük
+  hedef (2 Aralık 2026'da **36**). Capacitor'ün yeni projede verdiği değerler (23 / 35) bırakılmaz: Play Console App
+  Bundle'ı reddediyor. Yeni uygulama açılınca ilk iş bu satırlar. Play hedefi her yıl yükseltir: bir uygulamada
+  yükseltilince hepsinde aynı turda yükseltilir, bu satır da güncellenir.
+  *(2 Aralık 2026, Speys Business'ın ilk AAB'si Play Console'dan önce "minimum SDK 24 veya daha yüksek olmalı", sonra
+  "hedef API düzeyi en az 36 olmalı" diye döndü.)*
+
+## 3. Web siteleri
+
+- **Açık sekme yeni sayfayı da bulur.** İstemci tarafında gezinen sitelerde (React Router, Next.js…) sayfa listesi açılışta
+  tarayıcıya iner. Yeni bir sayfa yayına çıkmadan önce açılmış sekme o adresi bilmez, sunucuya sormadan "bulunamadı"
+  gösterir. Bu yüzden bulunamadı sayfası sunucuya bir kez sorar (`HEAD`, `cache: "no-store"`). Sayfa oradaysa kendini
+  yeniden yükler. Gerçekten olmayan adreste sunucu 404 döner ve bir şey olmaz. Aynı adreste ikinci kez yenilenmez
+  (`sessionStorage` işareti), döngü olmaz. Bunun çalışması için sunucunun olmayan adrese 200 değil 404 dönmesi gerekir.
+  *(2 Aralık 2026, bir müşteri sitesi: yeni sayfanın bağlantısı WhatsApp'tan açılınca yenilemeden "Bu sayfa burada değil."
+  çıktı.)*

@@ -75,6 +75,11 @@ Aşağıdakiler "AI slop" görünümünün tipik işaretleri; kullanılmaz *(6-1
 - "Teknik görünsün" diye **daktilo yazısı** (IBM Plex Mono vb.) telefon numarasında, özellik satırında. Rakam hizası
   gerekiyorsa aynı ailenin tablo rakamı.
 - **Koyu tema + tek büyük fotoğraf + degrade**; her bölümü "başlık + alt yazı + madde + telefon" kalıbına dökmek; renk blokları.
+- **İki yol sunan ekranı (giriş ya da başvuru gibi) düz zemine bırakmak:** düz koyu zeminde silik çerçeveli iki kutu,
+  her birinde "başlık + açıklama + tam genişlik düğme", üstünde logo, ikon sırası ve seçimle ilgisiz büyük başlık; ya da
+  ekranı iki düz yarıma bölüp iki büyük başlığı yarıştırmak. İkisinde de ürünü gösteren hiçbir şey yok, ekran boş ve
+  form gibi. Yollar ürünün kendi malzemesinin (gerçek ekranlar, marka rengi) üstünde, net kartlar olarak durur.
+  *(2 Aralık 2026, bir panelin girişsiz karşılama ekranı: önce "baya çirkin", yarımlar "çok kötü yine"; "kart kart olsun".)*
 - **Stok fotoğraf.** Konunun kendi nesneleri (tabela, bilet, kaşe, mesaj balonu, adisyon) ve gerçek ekranlar kullanılır.
 - Sert gölgeli çıkartma düğmeler, kalın beyaz çerçeveler, eğik pastel kareler, abartılı cam / parıltı efekti.
 
@@ -164,7 +169,11 @@ Bunların yerine:
 
   - **Tanıtım ve mağaza görseli dolu olur.** Boş ya da sönük ekran yok; veri yoksa uygulamanın kendi bileşenleri uydurma
   veriyle doldurulur. Her kare tek bir şeyi dolu gösterir; yarım telefonlar, aynı içeriği büyütüp tekrar eden kartlar yok.
-  *(5 Kasım 2026.)*
+  *(5 Kasım 2026.)* Önizleme de dolu gösterilir: ekran henüz çekilmediyse "buraya ekran gelecek" kutulu çerçeve
+  gösterilmez; önce ekran çekilir, sonra çerçeve kurulur. *(2 Aralık 2026, mağaza görselleri "hiç beğenmedim".)*
+- **Ekranı gösteren karenin başlığı o ekranın somut işini söyler.** "İşin hepsi tek hesapta" gibi her ürüne uyan cümle
+  yazılmaz; ekranda görülen işin kendisi, ürünün diliyle ("fiyatı değiştir, masadaki menü o an değişir"). Markanın kendi
+  sloganı bunun dışında, marka malzemesidir. *(2 Aralık 2026.)*
 - **Demo veri yalnızca test ortamına**, gerçek müşteri ya da kişi verisi görsele girmez.
 - **Var olan tasarım taşınırken aynen alınır.** Bir ekran başka bir ürüne taşınıyorsa oradaki yerleşim, kart, renk, metin
   alınır; yeni bir görünüm uydurulmaz. *(11 Kasım 2026.)*
