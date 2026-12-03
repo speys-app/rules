@@ -125,6 +125,14 @@ Bunların yerine:
 
 <!-- example: sheet -->
 
+- **Telefon uygulamasında hiçbir şey saatin ve ana ekran çizgisinin altına girmez.** Ekranın en üstündeki öğe (başlık,
+  geri oku, sekme şeridi) durum çubuğunun altından başlar (`env(safe-area-inset-top)`); kaydırınca içerik saatin
+  arkasında görünmesin diye o şeridin zemini sabit kalır. Alttaki sabit çubuk, yüzen düğme ve bottom sheet ana ekran
+  çizgisinin üstünde durur (`env(safe-area-inset-bottom)`); sayfanın alt boşluğu alt çubuk + bu pay kadardır, son satır
+  çubuğun arkasında kalmaz. Ayar sayfa sayfa yapılmaz, uygulamaların ortak başlık ve alt çubuk bileşeninde yapılır;
+  webde değer sıfırdır, görünüm değişmez. *(3 Aralık 2026, Business'ta uygulama başlığı saatin üstüne biniyordu; Semt'te
+  ve Speys'te de aynısı.)*
+
 - **Giriş formu şifre yöneticisine açık ve sade.** E-posta ve şifre alanında `name`, `id` ve doğru `autocomplete`
   (girişte `username` / `current-password`, kayıtta `email` / `new-password`), alanlar gerçek bir `<form>` içinde, gönderme
   düğmesi `type="submit"`: tarayıcı kayıtlı şifreyi doldurur, kayıtta güçlü şifre önerir. Formun üstüne düğmenin söylediğini
