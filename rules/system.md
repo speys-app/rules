@@ -48,3 +48,20 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
   (`sessionStorage` işareti), döngü olmaz. Bunun çalışması için sunucunun olmayan adrese 200 değil 404 dönmesi gerekir.
   *(2 Aralık 2026, bir müşteri sitesi: yeni sayfanın bağlantısı WhatsApp'tan açılınca yenilemeden "Bu sayfa burada değil."
   çıktı.)*
+
+## 4. Bağımlılıklar
+
+- **Yeni Next.js projesi, güvenlik uyarısı olmayan en son Next sürümüyle başlar.** Kardeş projenin `package.json`'u sürüm için
+  şablon değildir; açarken `npm view next dist-tags` ile `latest` alınır, npm'in güvenlik uyarılarına bakılır
+  (`registry.npmjs.org/-/npm/v1/security/advisories/bulk`) ve sürüm `package.json`'a tam yazılır (`"next": "16.5.0"`, `^`
+  olmadan). Uyarısı olan sürümle başlanmaz; açık bir uyarı varsa önce yükseltilir. `next.config`'te
+  `experimental.agentUpgrade: "security"`: `next dev` yeni bir uyarı çıkınca bunu kod yazan ajana `AGENTS.md`'den söyler.
+  *(4 Aralık 2026: yeni bir uygulama kardeşinden kopyalanan, uyarısı olan 16.4.3'le açıldı; "hep yanlış sürümde başlıyorsun".)*
+
+## 5. Yerel geliştirme
+
+- **Dev komutu dolu porta takılmaz.** `dev` betiği sabit tek port vermez: backend'in CORS listesinde olan portlardan ilk boş
+  olanı seçer, hangisinde açıldığını yazar. Ana uygulamanın, panelin ve backend'in portları listede yoktur, elle verilse de
+  açılmaz. Liste dışı porta düşülmez: orada her API isteği CORS'tan döner. Portun boş olduğu dinlemeyi deneyerek değil,
+  bağlanmayı deneyerek anlaşılır (Bun'da deneme amaçlı `listen` dolu portta da başarılı oldu, ikinci sunucu ana uygulamanın
+  portunda açıldı). *(4 Aralık 2026: ortak dev portu doluyken yeni uygulama `EADDRINUSE` ile açılmadı.)*
