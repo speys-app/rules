@@ -182,6 +182,9 @@ Bunların yerine:
   ev) yetmez: koyu karo üstünde konunun gerçek malzemesinden bir nesne (deri, cam, kâğıt; ışığı ve dokusu olan) ve
   mümkünse adın kendi hikâyesi. Küçük boyutta (sekme ikonu) da okunmalı. *(1 Aralık 2026, Bütçe: indigo zeminde cüzdan
   ikonu "uygulamalar gibi değil, ürün gibi olsun" denerek değişti; Hane, Kolodyon, Fosfor örnek.)*
+- **Tarif edilen logo tarif edildiği gibi çizilir.** Kullanıcı logoyu anlattıysa ("yeşil bir şeyin üstünde sticker")
+  anlatılan düz çizilir; araya hikâye için nesne eklenmez, yukarıdaki "gerçek malzeme" kuralı tarifin önüne geçmez.
+  *(5 Aralık 2026, sticker uygulaması: yeşil mataraya yapıştırılmış sticker "şişe ne alaka" diye reddedildi.)*
 - **Profil ve kişisel pano cümle ve istatistik dizmez.** Gerçek nesneler (afiş, kapak, bilet, fotoğraf) ve ikon + sayı;
   ayrıntı tıklayınca. Övünme gibi duran "en iyi setler", "2 yıldır…" cümleleri yok. *(6 Kasım 2026.)*
 

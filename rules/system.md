@@ -38,6 +38,12 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
   yükseltilince hepsinde aynı turda yükseltilir, bu satır da güncellenir.
   *(2 Aralık 2026, Speys Business'ın ilk AAB'si Play Console'dan önce "minimum SDK 24 veya daha yüksek olmalı", sonra
   "hedef API düzeyi en az 36 olmalı" diye döndü.)*
+- **Uygulamanın iç adresi bir kez seçilir, sonra değişmez.** Capacitor'de `server.hostname` ve `androidScheme`
+  (`https://localhost`, `https://<ad>.speys.app`…) telefondaki her yerel verinin (IndexedDB, localStorage, giriş) sahibi
+  olan adrestir. Değişirse uygulama boş açılır, eski veri telefonda görünmez kalır. Yeni uygulamada ilk APK'dan önce
+  karar verilir; yayındaki uygulamada değiştirilmez, gerekirse önce eski adresten veriyi taşıyan bir geçiş yazılır.
+  *(5 Aralık 2026, sticker uygulaması: R2 izin listesinde localhost olmasın diye adres değişti, telefondaki bütün
+  sticker'lar, paketler ve çıkarılanlar listesi kayboldu.)*
 
 ## 3. Web siteleri
 
