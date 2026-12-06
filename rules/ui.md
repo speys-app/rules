@@ -115,6 +115,12 @@ Bunların yerine:
 
 <!-- example: accent -->
 
+- **Yazı kutusu yazarken renk almaz.** Yukarıdakinin odak hâli: kutunun çerçevesi içine yazılırken vurgu rengine (ya da
+  başka bir renge) dönmez, gri tonlarında bir tık belirginleşir, o kadar; imleç ve klavye zaten yazıldığını söylüyor. *(6 Aralık 2026, Ajanda'da görevi düzenleme
+  kutusu: "primary renkte border'ı hiç sevmiyorum, hiç güzel durmuyor".)*
+
+<!-- example: inputfocus -->
+
 - **Bottom sheet her yerinden sürüklenir.** Telefonda alttan açılan katman (adı bottom sheet; "çekmece", "modal" denmez)
   yalnızca üstteki tutamaktan değil, içeriğin her yerinden çekilir. Tam açık değilken yukarı ya da aşağı kaydırmak içeriği
   değil sheet'i taşır, en üste kadar; tam açıkken aynı hareket içeriği kaydırır; içerik en baştayken aşağı çekmek sheet'i
@@ -125,6 +131,17 @@ Bunların yerine:
 
 <!-- example: sheet -->
 
+- **Hiçbir şey bir anda kaybolmaz.** Kullanıcının eylemiyle listeden çıkan şey (başka yere taşındı, ertelendi, silindi,
+  işaretlendi) o an yok olmaz: yerinde, soluk durur, nereye gittiğini söyler ("Yarına taşındı", "Taslaklara taşındı ·
+  ideas") ve yanında Geri al olur; listeden bir sonraki açılışta çıkar. Geri al onu eski hâline getirir. Tiklenen iş de
+  olduğu yerde kalır, aşağı kaymaz; sıralama bir sonraki açılışta. Aynı ekranda başka bir bölüme geçen şey (odağa
+  alınan iş, üstteki kutuya çıkan satır) oraya ışınlanmaz, kayarak gider; çevresindeki satırlar da yavaşça yer açar.
+  *(6 Aralık 2026, Ajanda: "odağa giden de bir anda gidiyor, animasyonla oradan çıksın"; "bir madde bir yere taşınınca
+  kaybolmasın, Kolodyon'da yaptığımız gibi şuraya taşındı diye görünsün, bir sonraki yenilemeye kadar geri al da olsun";
+  "bir görevi yapınca aşağı akmasın, yerinde kalsın".)*
+
+<!-- example: vanish -->
+
 - **Telefon uygulamasında hiçbir şey saatin ve ana ekran çizgisinin altına girmez.** Ekranın en üstündeki öğe (başlık,
   geri oku, sekme şeridi) durum çubuğunun altından başlar (`env(safe-area-inset-top)`); kaydırınca içerik saatin
   arkasında görünmesin diye o şeridin zemini sabit kalır. Alttaki sabit çubuk, yüzen düğme ve bottom sheet ana ekran
@@ -132,6 +149,18 @@ Bunların yerine:
   çubuğun arkasında kalmaz. Ayar sayfa sayfa yapılmaz, uygulamaların ortak başlık ve alt çubuk bileşeninde yapılır;
   webde değer sıfırdır, görünüm değişmez. *(3 Aralık 2026, Business'ta uygulama başlığı saatin üstüne biniyordu; Semt'te
   ve Speys'te de aynısı.)*
+
+- **Telefon uygulaması dikeye kilitlenir.** Yatay gerekmiyorsa uygulama telefon yan çevrilince dönmez; dönen ekranda
+  düzen bozulur, alt çubuk ve sheet'ler yanlış yere düşer. Android'de etkinlikte `android:screenOrientation="portrait"`,
+  iOS'ta yalnız Portrait. Yatay yalnızca gerçekten gereken ekranda açılır (tam ekran video, yatay oynanan oyun), bütün
+  uygulamada değil. *(6 Aralık 2026: "yatay olması gerekmiyorsa dikeye kilitlenmeli ki deneyim bozulmasın".)*
+
+- **Düzenleyicide otomatik işlem de bir araçtır.** "Arka planı kaldır" gibi tek dokunuşla çalışan iş, elle düzeltme
+  araçlarının (Sil, Geri getir, Kement) başında, onlarla aynı boyda durur; ayrı, dev bir düğme olmaz. Araç adı ne
+  yapacağını söyler; "Tut / At" gibi açıklama isteyen ad yok. Panel açılınca hiçbir araç seçili gelmez, araç seçmeden
+  tuvale dokunmak bir şey yapmaz. Telefonda tuvaldeki nesne iki parmakla taşınır, büyütülür, döndürülür. *(6 Aralık
+  2026, sticker editörü: "devasa bir şey değil, o araçların başında bir araç olsun"; "Tut ne demek At ne demek
+  anlamadım, ne zaman siliyor ne zaman dokunmam gerekiyor".)*
 
 - **Giriş formu şifre yöneticisine açık ve sade.** E-posta ve şifre alanında `name`, `id` ve doğru `autocomplete`
   (girişte `username` / `current-password`, kayıtta `email` / `new-password`), alanlar gerçek bir `<form>` içinde, gönderme

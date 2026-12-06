@@ -378,6 +378,14 @@ button {
 .ex-input:focus {
   border-color: var(--muted);
 }
+/* The text box drawn as if being typed in: an accent border (don't), a grey one (do). */
+.ex-input-accent,
+.ex-input-accent:focus {
+  border-color: var(--accent);
+}
+.ex-input-on {
+  border-color: var(--muted);
+}
 .ex-mono {
   font-family: ui-monospace, Menlo, monospace;
   font-size: 0.8rem;
@@ -732,4 +740,13 @@ button {
   border-bottom: 1px solid var(--border);
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+.ex-moved {
+  opacity: 0.75;
+}
+.ex-moved-note {
+  display: block;
+  padding: 0;
+  border: 0;
 }

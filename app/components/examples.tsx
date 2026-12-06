@@ -290,6 +290,43 @@ function SheetDemo({ anywhere }: { anywhere: boolean }) {
   );
 }
 
+/** A short to-do list whose rows can be moved to tomorrow: gone at once, or left in place saying so, with an undo. */
+function VanishDemo({ stay }: { stay: boolean }) {
+  const all = ["Faturayı öde", "Sunumu bitir", "Ekmek al"];
+  const [moved, setMoved] = useState<string[]>([]);
+  const rows = stay ? all : all.filter((x) => !moved.includes(x));
+  return (
+    <div className="ex-card">
+      {rows.map((x) =>
+        moved.includes(x) ? (
+          <div key={x} className="ex-row ex-gap-start ex-moved">
+            <span className="ex-grow">
+              <span className="ex-muted">{x}</span>
+              <span className="ex-url ex-moved-note">Yarına taşındı</span>
+            </span>
+            <button type="button" className="ex-btn" onClick={() => setMoved((m) => m.filter((y) => y !== x))}>
+              Geri al
+            </button>
+          </div>
+        ) : (
+          <div key={x} className="ex-row ex-gap-start">
+            <span className="ex-grow">{x}</span>
+            <button type="button" className="ex-btn" onClick={() => setMoved((m) => [...m, x])}>
+              Yarına taşı
+            </button>
+          </div>
+        ),
+      )}
+      {rows.length === 0 && <p className="ex-muted">Liste boş.</p>}
+      {moved.length > 0 && !stay && (
+        <button type="button" className="ex-btn" onClick={() => setMoved([])}>
+          Baştan
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** Both states at once: as it stands and with the pointer over it. */
 function HoverStates({ flip }: { flip: boolean }) {
   return (
@@ -397,11 +434,23 @@ const EXAMPLES: Record<string, Pair> = {
     ),
     doNote: "Kenarlık nötr; öne çıkaran dolu ikon karosu.",
   },
+  inputfocus: {
+    dont: <input className="ex-input ex-input-accent" defaultValue="Faturayı gönder" readOnly />,
+    dontNote: "Yazarken çerçeve turuncuya dönüyor; kutu sayfadan kopuyor, hata gibi duruyor.",
+    do: <input className="ex-input ex-input-on" defaultValue="Faturayı gönder" readOnly />,
+    doNote: "Yazarken çerçeve gri tonlarında biraz belirginleşiyor; gerisini imleç söylüyor.",
+  },
   sheet: {
     dont: <SheetDemo anywhere={false} />,
     dontNote: "Yalnızca üstteki tutamaktan çekiliyor; içeriğin üstünden sürükleyince hiçbir şey olmuyor.",
     do: <SheetDemo anywhere />,
     doNote: "Her yerinden: tam açık değilken sheet'i taşır, tam açıkken içerik kayar, en baştan aşağı çekince iner.",
+  },
+  vanish: {
+    dont: <VanishDemo stay={false} />,
+    dontNote: "Taşıyınca satır anında yok oluyor; nereye gittiği de geri almak da belirsiz.",
+    do: <VanishDemo stay />,
+    doNote: "Satır yerinde soluk kalır, nereye gittiğini söyler, Geri al hazır; listeden bir sonraki açılışta çıkar.",
   },
   phone: {
     dont: (
