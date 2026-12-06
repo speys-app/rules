@@ -177,6 +177,10 @@ Bunların yerine:
   ötekiler son seçilen türü gösterir; adı düz "Tümü"dür, türlerin adları renkli yan yana dizilmez (2 Aralık 2026:
   "baya kötü oldu"). Seçim adreste durur (`?type=`). *(2 Aralık 2026, Kolodyon: "sürekli
   bunu görmek ne kadar iyi bilemedim", "film dizi video arasında bambaşka şeyler"; "Tümü ana sayfada iş görür".)*
+- **Dosya ve klasör nesne gibi görünür.** Büyük ızgarada belge, stok çizgi ikon (gri `FileText`) değil: köşesi kıvrık
+  açık renk kağıt, birkaç satır, türü küçük etikette (`MD`, `PDF`). Bilinen adlı klasör (fikirler, araştırma, video…)
+  VS Code'daki Material ikonları gibi kendi rengini ve klasörün önünde kendi işaretini alır; bilinmeyen klasör düz kalır.
+  *(5 Aralık 2026, belge gezgini: düz dosya ikonu "çirkin geldi"; klasörlere "ideas'a ampul" istendi.)*
 - **Yeni uygulama kendi ikonuyla gelir**, hazır kütüphane ikonuyla değil; mevcut ikonların diliyle çizilir.
 - **Ayrı ürünün logosu ürün logosudur, uygulama ikonu değil.** Renkli zeminde düz çizilmiş genel nesne (cüzdan, takvim,
   ev) yetmez: koyu karo üstünde konunun gerçek malzemesinden bir nesne (deri, cam, kâğıt; ışığı ve dokusu olan) ve
