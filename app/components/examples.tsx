@@ -327,6 +327,40 @@ function VanishDemo({ stay }: { stay: boolean }) {
   );
 }
 
+/**
+ * A sideways strip of cards that snap into place. Not fixed: the cards spill a few pixels below (a ring, a shadow, a
+ * padding), and with `overflow-x: auto` alone the strip scrolls up and down too; snapping has no `scroll-padding`, so the
+ * first card is pulled to the edge and the strip's start space is gone. Fixed: `overflow-y: hidden`, the cards fit
+ * inside, `scroll-padding` keeps the start space.
+ */
+function StripDemo({ fixed }: { fixed: boolean }) {
+  return (
+    <div
+      className="ex-card"
+      style={{
+        flexDirection: "row",
+        height: 92,
+        overflowX: "auto",
+        overflowY: fixed ? "hidden" : undefined,
+        overscrollBehaviorX: fixed ? "contain" : undefined,
+        scrollbarWidth: fixed ? "none" : undefined,
+        scrollSnapType: "x mandatory",
+        scrollPaddingInline: fixed ? "0.8rem" : undefined,
+      }}
+    >
+      {["Sayılar", "Kesirler", "Grafikler", "Ölçme"].map((x) => (
+        <div
+          key={x}
+          className="ex-card"
+          style={{ position: "relative", top: fixed ? 0 : 6, flex: "0 0 7.5rem", height: fixed ? 62 : 70, justifyContent: "center", scrollSnapAlign: "start" }}
+        >
+          <span className="ex-title">{x}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Both states at once: as it stands and with the pointer over it. */
 function HoverStates({ flip }: { flip: boolean }) {
   return (
@@ -451,6 +485,12 @@ const EXAMPLES: Record<string, Pair> = {
     dontNote: "Taşıyınca satır anında yok oluyor; nereye gittiği de geri almak da belirsiz.",
     do: <VanishDemo stay />,
     doNote: "Satır yerinde soluk kalır, nereye gittiğini söyler, Geri al hazır; listeden bir sonraki açılışta çıkar.",
+  },
+  strip: {
+    dont: <StripDemo fixed={false} />,
+    dontNote: "Yalnız overflow-x: auto, scroll-padding yok. Şerit yukarı aşağı da kıpırdıyor, altta çubuk; kaydırıp bırakınca kart kenara yapışıyor, baştaki boşluk gidiyor.",
+    do: <StripDemo fixed />,
+    doNote: "overflow-y: hidden ve iç boşluk kadar scroll-padding: yalnız yana kayar, çubuk yok, kart hep baştaki boşlukla oturur.",
   },
   phone: {
     dont: (

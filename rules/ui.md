@@ -52,6 +52,10 @@ adresindeki kuralları oku ve uy."
 - **Aynı öğe aynı ekranda iki kez gösterilmez.** Listede ya da panoda duran bir kaydı "öne çıkar" diye üstte ayrı bir
   kartta tekrarlamak yok; öne çıkarmak gerekiyorsa listenin kendisinde (etiket, sıra, filtre). *(30 Kasım 2026, panodaki
   işlerin üstte "Senden beklenen" kartında da gösterilmesi.)*
+- **Ekranda tek ana düğme.** Yarım kalmış bir iş varken (oyun turu, form, akış) ana düğme "Devam et"tir, nerede
+  kalındığı üstünde yazar; "yeni başlat" yanında sakin düğme olur ve silmeden önce sorar. Yarım iş kartı ile ayrı bir
+  başlat düğmesi aynı ekranda iki ana düğme olarak durmaz. *(6 Aralık 2026, bir oyunun giriş ekranı: "hem devam et var
+  hem maceraya başla var".)*
 - **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
   yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
 - **Düzenleme yerinde açılmaz.** Listedeki bir kaydı düzenlemek (ürün, şube, sipariş, ayar) satırı forma çevirmez,
@@ -64,6 +68,15 @@ adresindeki kuralları oku ve uy."
   ana sayfasına varmadan uygulamadan çıkmaz. Sayfaya doğrudan gelindiyse geri önce uygulamanın ana sayfasına, ana
   sayfadayken üst uygulamaya (Speys) gider. Başka bir sekmeden ana sayfaya uğramadan dışarı atmak yok.
   *(1 Aralık 2026, Bütçe: "ana sayfasına dönmeden bir anda o geçmişe gitmemeliyiz".)*
+  Ekrandaki geri tuşu tarayıcı geçmişine bırakılmaz (`router.back()`, `history.back()` yok); uygulama kendi yığınını
+  tutar. Her sayfa geçişi tek yerde (kök düzende) yazılır; geri basınca yığından alınır ve düşer, yani geri çıkılan sayfaya
+  bir daha girilmez. Gelip geçilen sayfalar (oyun turu, sonuç ekranı, form, düzenleme) yığına hiç yazılmaz. Geri, bulunulan
+  sayfanın altındaki bir sayfaya gitmez, yukarı çıkar. Yığın boşsa (sayfa doğrudan açıldıysa) sayfanın kendi üst sayfasına
+  gider. *(7 Aralık 2026, bir oyun uygulaması: sonuçtan dönülen lobide geri, bitmiş tura geri sokuyordu; "geri tuşu sadece
+  navigate back yapmasın, ne neyden sonra geldi biz takip edelim".)*
+  Telefonun kendi geri tuşu (Android) da aynı yığına bağlanır, WebView geçmişine bırakılmaz. Önce ekranda en üstte olan
+  cevap verir: açık pencere ya da alttan açılan panel kapanır, süren bir oyun duraklar; yoksa sayfanın kendi geri
+  düğmesinin yaptığını yapar. Uygulamanın ana sayfasında uygulamayı arka plana alır. *(7 Aralık 2026, aynı uygulama.)*
 - **Uygulama seçici yok.** Alt uygulamanın başlığında uygulamalar arası geçiş menüsü olmaz; başlıkta yalnızca logo ve ad.
   Uygulamalar arası geçiş ana uygulamanın ana sayfasından. *(1 Aralık 2026: "uygulama seçtirme şeyine hiçbir yerde gerek yok".)*
 - **Tarayıcının kendi kutuları yok:** `alert()`, `confirm()`, `prompt()` kullanılmaz; projenin onay penceresi kullanılır.
@@ -131,6 +144,19 @@ Bunların yerine:
 
 <!-- example: sheet -->
 
+- **Yana kaydırılan şerit dikeyde oynamaz.** Yatay kaydırılan satır (kart, fotoğraf, çip şeridi) yalnız yana kayar.
+  `overflow-x: auto` tek başına yazılmaz: CSS'te bir eksen `auto` olunca öteki `visible` kalamaz, o da `auto`'ya döner;
+  kartın kenarlığı, gölgesi ya da alt boşluğu bir piksel taşsa şerit yukarı aşağı da kıpırdar. Yanına `overflow-y: hidden`,
+  dikey parmak hareketi sayfaya geçer (`overscroll-behavior-x: contain`), kaydırma çubuğu gizlenir; kartların gölgesine
+  yer şeridin iç boşluğuyla açılır, kırpılmaz. Şerit ekranın kenarına kadar uzanır ama ilk kart sayfanın yazı hizasından
+  başlar, son kart da aynı boşlukla biter: şerit sayfanın yan boşluğu kadar dışarı taşırılır, aynı kadar iç boşluk
+  alır; kartlar yerine oturuyorsa (`scroll-snap`) aynı değer `scroll-padding` olur, yoksa ilk oturuş kartı kenara yapıştırır
+  ve baştaki boşluk kaybolur. Projede bunların hepsi tek ortak sınıfta olur (ör. `.strip`), şerit şerit yazılmaz.
+  *(7 Aralık 2026, çocuk uygulamasının yolculuk kartları: "yatay scroll alanları dikeyde de hafif kaydırılıyor"; "soldan
+  start boşluğu lazım, o gelmemiş".)*
+
+<!-- example: strip -->
+
 - **Hiçbir şey bir anda kaybolmaz.** Kullanıcının eylemiyle listeden çıkan şey (başka yere taşındı, ertelendi, silindi,
   işaretlendi) o an yok olmaz: yerinde, soluk durur, nereye gittiğini söyler ("Yarına taşındı", "Taslaklara taşındı ·
   ideas") ve yanında Geri al olur; listeden bir sonraki açılışta çıkar. Geri al onu eski hâline getirir. Tiklenen iş de
@@ -193,9 +219,23 @@ Bunların yerine:
 - **Koyu temada beyaz vurgu yok.** Seçili seçenek beyaz çerçeveyle, ana düğme beyaz dolguyla gösterilmez (metin
   renginin tersine çevrilmiş hali koyuda beyaz parlar). Seçili hal hafif ton + projenin vurgu rengi (işaret, nokta), ana
   düğme vurgu renginde. *(1 Aralık 2026: "beyaz light şeyi sevmem".)*
+- **Hazır form öğesi temaya giydirilir.** Kaydırıcı (`input type="range"`), onay kutusu, seçim kutusu, ilerleme çubuğu
+  tarayıcının varsayılanıyla bırakılmaz: `accent-color` yalnız dolu kısmı boyar, iz tarayıcının grisinde kalır ve koyu
+  zeminde yama gibi durur. İz, dolu kısım ve tutamaç projenin renkleriyle çizilir (WebKit `::-webkit-slider-runnable-track`
+  ve `-thumb`, Firefox `::-moz-range-track` ve `-progress`); iki temada da bakılır. *(6 Aralık 2026, ses seviyesi kaydırıcısı:
+  "arka planını unutabiliyorsun".)*
 
 ## 5. Seçiciler, ikonlar, profil
 
+- **Sırayla gidilen şey seçici gibi çizilmez.** Bölümler, dünyalar, aşamalar sırayla açılıyorsa seçilebilir kutular
+  (çerçeveli kart ızgarası) olarak durmaz; bir çizgi üstünde duraklar: bitenler işaretli, şu anki belirgin, ilerdekiler
+  soluk. Kutu ve çerçeve dokunulur şeye ayrılır. *(6 Aralık 2026: "seçilebilir bir şey gibi duruyor ama aslında sırayla
+  gidilen şeyler".)*
+
+- **Avatar tek çerçevede.** Profil resmi ya da karakter bir yuvarlağın içinde durur, en fazla bir halkayla; kartın
+  çemberi, sahnenin kenarı, karakterin arka plan dairesi gibi iç içe halkalar dizilmez. Durumu (seçili, kilitli) o tek
+  halkanın rengi ve küçük bir rozet söyler. *(6 Aralık 2026, çocuk uygulamasının avatar mağazası: üç iç içe halka, "çok
+  kötü".)*
 - **Önemli seçicide stok ikon yok.** Kategori / tür / mod seçicisinde her seçenek kendi nesnesinin şeklinde (film şeridi,
   televizyon, oynatıcı) ve içinde canlı veriden gerçek görsel; seçenekler birbirinden şekilce ayrılır, seçili olan kendi
   renginde, ötekiler sönük. *(Kolodyon Tümü/Film/Dizi/Video seçicisi, 14 Kasım 2026: "güzel markalaştı".)*
@@ -206,6 +246,9 @@ Bunların yerine:
   ötekiler son seçilen türü gösterir; adı düz "Tümü"dür, türlerin adları renkli yan yana dizilmez (2 Aralık 2026:
   "baya kötü oldu"). Seçim adreste durur (`?type=`). *(2 Aralık 2026, Kolodyon: "sürekli
   bunu görmek ne kadar iyi bilemedim", "film dizi video arasında bambaşka şeyler"; "Tümü ana sayfada iş görür".)*
+  Ayar ve profil sayfasında da öyle: bir değerin seçenekleri (sınıf, seviye, dil) sayfaya büyük kutu ızgarası olarak
+  dizilmez; tek satırda adı ve şimdiki değeri durur, dokununca seçenekler pencerede açılır.
+  *(6 Aralık 2026, çocuk matematik uygulamasının profili: sekiz büyük sınıf kutusu, "sınıf seçme UI'ını sevmedim".)*
 - **Dosya ve klasör nesne gibi görünür.** Büyük ızgarada belge, stok çizgi ikon (gri `FileText`) değil: köşesi kıvrık
   açık renk kağıt, birkaç satır, türü küçük etikette (`MD`, `PDF`). Bilinen adlı klasör (fikirler, araştırma, video…)
   VS Code'daki Material ikonları gibi kendi rengini ve klasörün önünde kendi işaretini alır; bilinmeyen klasör düz kalır.
@@ -244,7 +287,10 @@ Bunların yerine:
   sloganı bunun dışında, marka malzemesidir. *(2 Aralık 2026.)*
 - **Demo veri yalnızca test ortamına**, gerçek müşteri ya da kişi verisi görsele girmez.
 - **Var olan tasarım taşınırken aynen alınır.** Bir ekran başka bir ürüne taşınıyorsa oradaki yerleşim, kart, renk, metin
-  alınır; yeni bir görünüm uydurulmaz. *(11 Kasım 2026.)*
+  alınır; yeni bir görünüm uydurulmaz. *(11 Kasım 2026.)* Baştan yazım ve "düzeltme" de taşımadır: düzeltmek
+  kalabalığı atmaktır (paragraflar, büyük harf, emoji, fazla kutu); renkler, görseller, sahneler ve kimlik kalır. Kendi
+  zevkine göre yeni bir dünya kurmak (ör. oyunlu bir uygulamayı defter / kara tahta temasına çevirmek) düzeltme sayılmaz.
+  *(6 Aralık 2026, bir arkadaşın uygulamasının yeniden yazımı: "bu kadar alakasız bir şey yapma, kendi görünümünü al".)*
 
 ## 7. Müşteri siteleri
 
