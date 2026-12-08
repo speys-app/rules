@@ -239,6 +239,17 @@ Bunların yerine:
 - **Önemli seçicide stok ikon yok.** Kategori / tür / mod seçicisinde her seçenek kendi nesnesinin şeklinde (film şeridi,
   televizyon, oynatıcı) ve içinde canlı veriden gerçek görsel; seçenekler birbirinden şekilce ayrılır, seçili olan kendi
   renginde, ötekiler sönük. *(Kolodyon Tümü/Film/Dizi/Video seçicisi, 14 Kasım 2026: "güzel markalaştı".)*
+- **Harita katmanları küçük resimle seçilir.** Katman paneli radyo düğmesi ve onay kutusu listesi değil, Google
+  Haritalar'daki gibi küçük kareler: her karede o katman açıkken haritanın nasıl göründüğü (haritanın kendi renkleriyle,
+  temaya göre), altında adı. Açık olan canlı, kapalı olan sönük; dolgu ya da renkli çerçeve yok. Aç/kapa katmanın
+  karesinin köşesinde onay kutusu durur; birbirini dışlayan iki seçenek tek kızakta, seçilinin arkasında kayan parçayla
+  anahtar gibi durur, ikisinden birinin seçildiği belli olur. Uzun açıklama ipucuna gider. Ayrımı az kişinin aradığı
+  seçenek (ör. "hepsi / yalnız bakılanlar") panele hiç konmaz.
+  Paneli açan düğme de çıplak ikon değil: haritanın şimdiki halinden alınmış gerçek küçük görüntü (elle çizilmiş
+  minyatür oyuncak gibi duruyor), ortasında katman işareti; ad sığmıyorsa üstüne sıkıştırılmaz, ipucuna gider; köşede
+  tek başına durur, öteki harita düğmelerinin sırasına karışmaz.
+  *(8 Aralık 2026, harita katmanları: radyo + onay kutusu paneli "çok çirkin", Google'ın kareleri istendi; düz ikon
+  düğme "sevmedim, katmanların olduğu belli olsun"; çizilmiş minyatür de beğenilmedi, gerçek görüntü seçildi; üstüne sıkışan "Katmanlar" yazısı "kötü"; "switch gibi", "checkbox gibi", "hepsi bakılanlar olayına gerek yok".)*
 - **Seçici her ekranda büyük durmaz.** Görselli seçici yalnızca seçerken görünür: başlıkta seçili olanın adı kendi
   renginde ve açılır işaretiyle durur, dokununca görselli seçenekler pencerede (telefonda bottom sheet) açılır. Sürekli
   üstte duran büyük şerit ilk ekranın üçte birini yer, aynı görselleri her gün yeniden gösterir. Birbirinden ayrı işler
@@ -274,14 +285,38 @@ Bunların yerine:
   Anlatılan, uygulamada bugün olan özellikler; uydurma senaryo ya da kişi değil, gelecek olan "yakında" diye ayrılır.
   *(27 Kasım 2026, Semt: tabela, kaşe, bilet ve sohbet balonlu sayfa "tasarım dilini tamamen unut", "çok gereksiz".)*
 - **Telefon gerçek oranında** (~19.5:9), üstünde durum çubuğu, içinde uygulamanın gerçek ekranı, üst ve alt çubuğuyla.
-  Ekran kırpılıp oran bozulmaz. Video ve sitede aynı. *(7 ve 14 Kasım 2026: "telefon ölçeğini bozma hiçbir zaman".)*
+  Ekran kırpılıp oran bozulmaz. Video, site ve mağaza görselinde aynı. *(7 ve 14 Kasım 2026: "telefon ölçeğini bozma
+  hiçbir zaman".)* Ekran hep Speys landing'inin iPhone çerçevesinde durur: ince siyah kasa, Dynamic Island, 9:41 durum
+  çubuğu (ekranın kendi üst rengi üstünde), ev çizgisi; alt sekme çubuğu ya da alt düğme ekranın altına sabitlenir.
+  Çerçevesiz kesik ekran kartı kullanılmaz. Her ürün kendi çerçevesini uydurmaz, aynı çerçeve taşınır. *(7 Aralık 2026,
+  çocuk uygulamasının mağaza görselleri: "Speys'teki iPhone wrapper'a koyalım, landingdekine".)* Telefonun tamamı
+  gösterilmek zorunda değil: yazının hemen altından başlar, büyük durur, altı karenin alt kenarından taşar (beşte biri
+  kadar). Üst çubuk ve ekranın asıl içeriği görünür kalır; ekranın yalnızca yarısını gösteren telefon olmaz. *(7 Aralık
+  2026: "iPhone'un tamamını göstermeye gerek yok, biraz aşağıda olsun".)* Bütün karelerde telefon aynı hizadan başlar
+  (en uzun yazının altından), yazı kısa diye yukarı kaymaz. Ekranın önemli parçası (oyundaki karakter, ana düğme)
+  kenarın altında kalıyorsa ekran o kısa yükseklikte yeniden çekilir, kadraja girer. *(7 Aralık 2026: "her telefon aynı
+  hizada olsun", "roketi kadraja alman lazım".)*
 
 <!-- example: phone -->
 
   - **Tanıtım ve mağaza görseli dolu olur.** Boş ya da sönük ekran yok; veri yoksa uygulamanın kendi bileşenleri uydurma
-  veriyle doldurulur. Her kare tek bir şeyi dolu gösterir; yarım telefonlar, aynı içeriği büyütüp tekrar eden kartlar yok.
+  veriyle doldurulur. Her kare tek bir şeyi dolu gösterir; ekranın ancak yarısını gösteren telefonlar, aynı içeriği büyütüp
+  tekrar eden kartlar yok.
   *(5 Kasım 2026.)* Önizleme de dolu gösterilir: ekran henüz çekilmediyse "buraya ekran gelecek" kutulu çerçeve
   gösterilmez; önce ekran çekilir, sonra çerçeve kurulur. *(2 Aralık 2026, mağaza görselleri "hiç beğenmedim".)*
+  Karenin zemini ekranların rengiyle aynı olmaz: uygulamanın kendi zemini üstünde ekran erir, nerede bittiği görünmez.
+  Telefon yazının hemen altından başlar, arada boş şerit kalmaz. *(7 Aralık 2026, çocuk uygulamasının mağaza görselleri:
+  "arka planı ve tasarımın arka plan rengi aynı olduğu için kötü olmuş".)* Zemin her karede ayrı, canlı bir renk,
+  uygulamanın ikonunun ve kendi paletinin renklerinden, ekranlardan ayrışan; tek bir sakin krem ya da beyaz zemin sönük
+  kalır. Zemin düz boya da değil: üstten hafif ışık, altta gölge, arkada uygulamanın kendi malzemesinden soluk bir doku
+  (matematik uygulamasında dört işlem işaretleri; 7 Aralık 2026: "arka plan çok düz"). Başlık 2-4 kelime, alt satır ya
+  yok ya kısa. Başlık düz beyaz yazı değil, uygulamanın kendi logosundaki yazı gibi dizilir (çocuk oyununda kalın yuvarlak
+  harf, tek renk, koyu kenar ve alttan derinlik; yazı tipi Türkçe harflerle basılıp seçilir). Dolgu her zeminde okunan
+  renktir: logonun rengi (ör. sarı) turuncu, pembe ya da sarı zeminde kaybolur, orada beyaz. *(7 Aralık 2026: "yazılar
+  beyaz düz güzel olmadı", sonra "sarı yazı çok anlaşılmıyor".)* Uygulamanın kendi karakterleri varsa büyük, telefonun önünde, karenin
+  alt kenarında durur; ilk göze çarpan ekran değil onlardır. Play'in öne çıkan görselinde (1024×500) telefon yok (Google
+  Play cihaz görseli önermiyor): ad ve kısa söz ortada, iki yanda uygulamanın çizimleri, canlı zemin. *(7 Aralık 2026:
+  krem zeminli kareler "beğenmedim"; iyi çocuk uygulamalarının mağaza görsellerine bakılıp böyle yapıldı.)*
 - **Ekranı gösteren karenin başlığı o ekranın somut işini söyler.** "İşin hepsi tek hesapta" gibi her ürüne uyan cümle
   yazılmaz; ekranda görülen işin kendisi, ürünün diliyle ("fiyatı değiştir, masadaki menü o an değişir"). Markanın kendi
   sloganı bunun dışında, marka malzemesidir. *(2 Aralık 2026.)*

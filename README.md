@@ -6,6 +6,7 @@ Speys'te iş yapan herkesin ve Claude'un uyduğu kurallar: [rules.speys.site](ht
 |---|---|---|
 | Arayüz | [rules.speys.site/ui](https://rules.speys.site/ui) | [`rules/ui.md`](rules/ui.md) |
 | Sistem (adlandırma, uygulamalar arası sözleşmeler) | [rules.speys.site/system](https://rules.speys.site/system) | [`rules/system.md`](rules/system.md) |
+| Video (dikey video, yazı ve güvenli alan) | [rules.speys.site/video](https://rules.speys.site/video) | [`rules/video.md`](rules/video.md) |
 
 - **Kaynak** `rules/<ad>.md`. Kurallar yalnızca orada yazılır; site onlardan üretilir, ham dosya `rules.speys.site/<ad>.md`.
 - **Claude ile:** projenin `CLAUDE.md`'sine ya da isteme şu satırı ekle:
