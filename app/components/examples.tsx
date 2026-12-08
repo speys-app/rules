@@ -294,20 +294,19 @@ function SheetDemo({ anywhere }: { anywhere: boolean }) {
 function VanishDemo({ stay }: { stay: boolean }) {
   const all = ["Faturayı öde", "Sunumu bitir", "Ekmek al"];
   const [moved, setMoved] = useState<string[]>([]);
-  const rows = stay ? all : all.filter((x) => !moved.includes(x));
+  // Done: a moved row folds away after a few seconds (shorter here than in an app, so the demo can be watched).
+  const [gone, setGone] = useState<string[]>([]);
+  const rows = (stay ? all : all.filter((x) => !moved.includes(x))).filter((x) => !gone.includes(x));
   return (
     <div className="ex-card">
       {rows.map((x) =>
         moved.includes(x) ? (
-          <div key={x} className="ex-row ex-gap-start ex-moved">
-            <span className="ex-grow">
-              <span className="ex-muted">{x}</span>
-              <span className="ex-url ex-moved-note">Yarına taşındı</span>
-            </span>
-            <button type="button" className="ex-btn" onClick={() => setMoved((m) => m.filter((y) => y !== x))}>
-              Geri al
-            </button>
-          </div>
+          <VanishMovedRow
+            key={x}
+            title={x}
+            onUndo={() => setMoved((m) => m.filter((y) => y !== x))}
+            onGone={() => setGone((g) => [...g, x])}
+          />
         ) : (
           <div key={x} className="ex-row ex-gap-start">
             <span className="ex-grow">{x}</span>
@@ -318,11 +317,49 @@ function VanishDemo({ stay }: { stay: boolean }) {
         ),
       )}
       {rows.length === 0 && <p className="ex-muted">Liste boş.</p>}
-      {moved.length > 0 && !stay && (
-        <button type="button" className="ex-btn" onClick={() => setMoved([])}>
+      {(stay ? gone.length > 0 : moved.length > 0) && (
+        <button
+          type="button"
+          className="ex-btn"
+          onClick={() => {
+            setMoved([]);
+            setGone([]);
+          }}
+        >
           Baştan
         </button>
       )}
+    </div>
+  );
+}
+
+function VanishMovedRow({ title, onUndo, onGone }: { title: string; onUndo: () => void; onGone: () => void }) {
+  const [leaving, setLeaving] = useState(false);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (held || leaving) return;
+    const timer = window.setTimeout(() => setLeaving(true), 4000);
+    return () => window.clearTimeout(timer);
+  }, [held, leaving]);
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = window.setTimeout(onGone, 350);
+    return () => window.clearTimeout(timer);
+  }, [leaving, onGone]);
+  return (
+    <div
+      className="ex-row ex-gap-start ex-moved"
+      style={{ transition: "opacity 0.35s ease", opacity: leaving ? 0 : undefined }}
+      onPointerEnter={() => setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+    >
+      <span className="ex-grow">
+        <span className="ex-muted">{title}</span>
+        <span className="ex-url ex-moved-note">Yarına taşındı</span>
+      </span>
+      <button type="button" className="ex-btn" onClick={onUndo}>
+        Geri al
+      </button>
     </div>
   );
 }
@@ -484,7 +521,7 @@ const EXAMPLES: Record<string, Pair> = {
     dont: <VanishDemo stay={false} />,
     dontNote: "Taşıyınca satır anında yok oluyor; nereye gittiği de geri almak da belirsiz.",
     do: <VanishDemo stay />,
-    doNote: "Satır yerinde soluk kalır, nereye gittiğini söyler, Geri al hazır; listeden bir sonraki açılışta çıkar.",
+    doNote: "Satır yerinde soluk kalır, nereye gittiğini söyler, Geri al hazır; birkaç saniye sonra (uygulamada ~10 sn) yavaşça çıkar, imleç üstündeyken bekler.",
   },
   strip: {
     dont: <StripDemo fixed={false} />,

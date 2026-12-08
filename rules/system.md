@@ -71,3 +71,14 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
   açılmaz. Liste dışı porta düşülmez: orada her API isteği CORS'tan döner. Portun boş olduğu dinlemeyi deneyerek değil,
   bağlanmayı deneyerek anlaşılır (Bun'da deneme amaçlı `listen` dolu portta da başarılı oldu, ikinci sunucu ana uygulamanın
   portunda açıldı). *(4 Aralık 2026: ortak dev portu doluyken yeni uygulama `EADDRINUSE` ile açılmadı.)*
+
+## 6. İçe aktarmalar
+
+- **Ana uygulamada `@/`, pakette göreli yol.** Kendi başına yayınlanan ana uygulama (Speys, Speys Business) kendi kökünü
+  `@/` ile alır. Başka bir uygulamaya paket olarak giren kodda (Semt, Ajanda, Kolodyon, Hane, Bütçe, Oyundaş; `@speys/<ad>`)
+  `@/` hiç yazılmaz, içe aktarmalar göreli olur (`../../lib/...`): paketi derleyen uygulamada `@/` o uygulamanın köküdür,
+  paketin içindeki `@/` başka bir dosyayı bulur ya da hiçbirini bulamaz. Paketin dışarıdan aldığı tek şey kendi adıyla
+  açılan girişlerdir (`@speys/sdk/<giriş>` gibi). Uzayan göreli yol (`../../../../../`) dosyanın yerini değiştirmek için
+  sebep değildir.
+  *(8 Aralık 2026, Semt: "burada `../../..` yerine `@` kullanmıyor muyuz"; Semt Speys'e `@speys/places` olarak girer,
+  kuralı projenin CLAUDE.md'sinde yazılıydı, genel sete alındı.)*

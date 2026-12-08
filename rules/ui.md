@@ -46,6 +46,11 @@ adresindeki kuralları oku ve uy."
   düğmedir. Düğme arama kutusu gibi görünür (büyüteç + "Film ya da dizi ara"); dokununca kendi adresi olan sayfa açılır
   (`/search?q=`), kutu orada otomatik odaklanır, sonuçlar orada çıkar, arananlar adreste durur. Bir tablonun içinde yerinde
   süzen kutu bunun dışında. *(26 Kasım 2026, Kolodyon Keşfet.)*
+  Kişi seçerken (kimler gelir, kime gönder) "Hepsini seç" konmaz; liste uzunsa (6 kişiden fazla) üstünde yerinde süzen
+  arama kutusu olur, seçilenler başta kalır. Kişiler paylaş penceresi gibi görünür: satırda üç yuvarlak profil, adı
+  altında, seçilende işaret; hepsi birden sayfaya dökülmez, liste sabit yükseklikte kendi içinde kayar. *(8 Aralık 2026,
+  Semt Ne Yapsak: "hepsini seç çok gereksiz, arama butonu koyalım onun yerine"; çiplerle dökülen bütün arkadaşlar yerine
+  "Instagram'ın paylaşım ekranı gibi, yan yana 3 yuvarlak profil".)*
 
 <!-- example: search -->
 
@@ -118,6 +123,15 @@ Bunların yerine:
 
 ## 3. Ayrıntılar
 
+- **Sayfa üst çubuğun başlığını tekrarlamaz.** Üst çubukta geri düğmesi ve bir ad varken sayfa ikinci bir genel başlık
+  ("Plan Detayı", "Ayrıntılar") koymaz; ayrıntı sayfasının başlığı nesnenin kendi adıdır. Nesneye ait işlemler (düzenle,
+  sil, çık) sağ üstteki üç noktada durur, ayrı bir başlık satırı açmadan nesnenin kartının köşesinde; menü pencere olarak
+  açılır (telefonda bottom sheet), sil ve çık kırmızı. Bottom sheet içinde açılmayan popover kullanılmaz.
+  *(8 Aralık 2026, Semt plan sayfası: üstte "Planlar", altında "Plan Detayı"; köşedeki popover menü bottom sheet içinde
+  açılmadı; işlemler sayfa sonuna alındı, kullanıcı "üç nokta yine sağ üstte olsun" dedi.)*
+- **Kararı verilmiş şey oylama gibi çizilmez.** Her alanı belli olan kayıt (filmi, saati, yeri seçilmiş plan) "kararlaşan
+  seçenek", "önerilere dön" kutularıyla değil, kendisi olarak görünür: görseli, büyük adı, günü, yeri. Oylama yalnızca açık
+  alan varken. *(8 Aralık 2026: "baya kötü, zaten karar vermişiz".)*
 - **Hover renk değiştirmez.** Üzerine gelince en fazla hafif zemin tonu ya da çok az açılma; çerçeveli açık düğme dolu koyu
   düğmeye dönmez, yazı rengi ve karakter aynı kalır. Kart ve satırın kenarlık rengi hover'da değişmez. *(14 Kasım 2026.)*
 
@@ -141,6 +155,10 @@ Bunların yerine:
   ondan sonra iner (aynı hareketin içinde). Yana kaydırılan şeritler (fotoğraf, çip satırı) bozulmaz; bırakınca hızına
   göre en yakın duruşa oturur. *(28 Kasım 2026, Semt mekan sheet'i: "sadece üstteki kulakçıktan kaydırabiliyorum";
   "önce içerik üste doğru kaymalı, sonra sheet oynamalı"; Google Maps'teki gibi.)*
+  Bottom sheet telefona özeldir: geniş ekranda aynı seçici ortada geniş bir pencere olur (seçenek ızgarası 3-4 sütun,
+  hepsi görünür, "daha fazla" yok; Esc, × ya da yanına tıklamak kapatır); kısa form (kimler gelir, tek bir ayrıntı) dar
+  pencere. *(8 Aralık 2026, Semt'te "Aktivite Seç" webde ekranın altından telefon sheet'i gibi çıkıyordu: "daha geniş
+  modal şeklinde açılsın ama geniş olsun", "daha grid yapsak".)*
 
 <!-- example: sheet -->
 
@@ -159,12 +177,14 @@ Bunların yerine:
 
 - **Hiçbir şey bir anda kaybolmaz.** Kullanıcının eylemiyle listeden çıkan şey (başka yere taşındı, ertelendi, silindi,
   işaretlendi) o an yok olmaz: yerinde, soluk durur, nereye gittiğini söyler ("Yarına taşındı", "Taslaklara taşındı ·
-  ideas") ve yanında Geri al olur; listeden bir sonraki açılışta çıkar. Geri al onu eski hâline getirir. Tiklenen iş de
+  ideas") ve yanında Geri al olur; on saniye kadar sonra katlanarak çıkar, alttaki satırlar yavaşça yukarı kayar
+  (imleç üstündeyken beklenir, Geri al elden kaçmaz). Geri al onu eski hâline getirir. Tiklenen iş de
   olduğu yerde kalır, aşağı kaymaz; sıralama bir sonraki açılışta. Aynı ekranda başka bir bölüme geçen şey (odağa
   alınan iş, üstteki kutuya çıkan satır) oraya ışınlanmaz, kayarak gider; çevresindeki satırlar da yavaşça yer açar.
   *(6 Aralık 2026, Ajanda: "odağa giden de bir anda gidiyor, animasyonla oradan çıksın"; "bir madde bir yere taşınınca
   kaybolmasın, Kolodyon'da yaptığımız gibi şuraya taşındı diye görünsün, bir sonraki yenilemeye kadar geri al da olsun";
-  "bir görevi yapınca aşağı akmasın, yerinde kalsın".)*
+  "bir görevi yapınca aşağı akmasın, yerinde kalsın"; 8 Aralık 2026: taşındı satırı "10 saniye sonra falan gitsin,
+  animasyonla".)*
 
 <!-- example: vanish -->
 
@@ -207,6 +227,19 @@ Bunların yerine:
   bir ton açığı + gri tonlarında, zor fark edilen ince (1 px) çerçeve + parlak yazı, ötekiler sönük; ikonun rengi aynı
   kalır. *(26 Kasım 2026, harita tür düğmeleri: beyaz dolu, renk dolu, renkli çerçeve sırayla beğenilmedi; yandaki iki
   seçenekli geçişin seçili tarafı gibi olması istendi.)*
+- **Arayüz kendini anlatır.** Ekrana nasıl kullanılacağını anlatan cümle yazılmaz ("bir gün seç, sonra…", "aklında bir
+  şey yoksa şuna bak"): durum birkaç kelimeyle söylenir, ne yapılacağını düğme ve yerleşim gösterir. *(8 Aralık 2026:
+  "bu kadar açıklamaya gerek yok, bunu hep yapıyorsun; basitçe durumu söylesen yeter, UI kendini anlatsın".)*
+- **Boş durum düz yazı değildir.** Liste boşken tek satır gri yazı konmaz: ortada o ekrana özel küçük bir çizim (o şeyin
+  kendi nesnesi: plan için takvim yaprağı, liste için boş raf; temanın renkleriyle, süs parıltı yok), altında yalnızca
+  durumu söyleyen kısa yazı ("Henüz planın yok"), açıklama cümlesi yok; bu yazı sönük ve bölüm başlığından küçük, başlıkla
+  aynı yazı ağırlığında olmaz (yan yana iki başlık göz yorar, 8 Aralık 2026); boş alana dokunmak ilk kaydı başlatır. Hazır
+  stok çizim ya da herkese aynı ikon değil. *(8 Aralık 2026, plan listesi: "Henüz planın yok…" yazısı beğenilmedi, "bir
+  çizim falan olması lazım"; çizimin altındaki iki cümlelik açıklama da fazla bulundu.)*
+- **Halka ve çerçeve seçimdir; öne çıkarmak başka yolla.** Takvimde bugün, öne çıkan bir gün ya da öğe çerçeve, halka ya da
+  vurgu renginde dolguyla işaretlenmez, seçili sanılır. Bugün yalnız yazı rengiyle; öne çıkan şey kendi içeriğiyle (büyük
+  afiş, ikiye bölünmüş kutu, biraz büyük ve gölgeli); aynı şey için altında ayrı bir kart açılmaz, fazla. *(8 Aralık 2026, vizyon takvimi: bugünün
+  halkası ve iki büyük filmin gününün kırmızı çerçevesi "seçili gibi oldu".)*
 - **Logo bir kez.** Sitede logo yalnızca üst çubukta; alt bilgide ad düz yazıyla. *(11 Kasım 2026.)*
 - **Kişi kullanıcı adıyla görünür**, gerçek adıyla değil; gerçek ad yalnızca kullanıcı adı boşsa yedek. *(29 Eylül 2026.)*
 - **Ekrandaki metin koda yazılmaz**, çeviri dosyasına; tarih, sayı, para kullanıcının diline göre biçimlenir.
@@ -260,6 +293,16 @@ Bunların yerine:
   Ayar ve profil sayfasında da öyle: bir değerin seçenekleri (sınıf, seviye, dil) sayfaya büyük kutu ızgarası olarak
   dizilmez; tek satırda adı ve şimdiki değeri durur, dokununca seçenekler pencerede açılır.
   *(6 Aralık 2026, çocuk matematik uygulamasının profili: sekiz büyük sınıf kutusu, "sınıf seçme UI'ını sevmedim".)*
+- **Bir yere götüren seçenek görselli karttır.** Açan, ekleyen ya da başka akışa geçiren seçenek (arkadaş ekle, plana
+  dahil et, öneri al) kenarlıklı, yüzey renginde yuvarlak bir kart olur: solda konunun gerçek görselleri yelpaze gibi
+  üst üste (afişler, profil resimleri, mekan fotoğrafları; gerçek görsel yoksa konunun çıkartması), ortada kalın başlık,
+  altında sönük tek satır (ne olacağı ya da kimler; paragraf değil), sağda ok (yerinde açılıyorsa aşağı ok). İkon +
+  yazıdan oluşan düz satır (editörün komut menüsü gibi) ve renkli zeminli kart-düğme olmaz. Aynı ekranda bu türden
+  birden çok kart aynı biçimde durur. Kişiler yan yana sıra değil, birlikte duran bir grup gibi gevşek bir küme olur
+  (farklı boylarda, üst üste binen en çok 3 yuvarlak): dar kalır, başlığa yer bırakır. *(8 Aralık 2026, çizimle: yan yana
+  dizilen yüzler başlığı kesti.)*
+  *(8 Aralık 2026, Semt yeni plan: ikon + yazı satırları ve renkli "Arkadaşlarını bu plana ekle" kartı "çok çirkin";
+  örnek gösterilen afiş yelpazeli "Yeni neler izlesem?" kartı: "görselli div her zaman şu tarz olmalı".)*
 - **Dosya ve klasör nesne gibi görünür.** Büyük ızgarada belge, stok çizgi ikon (gri `FileText`) değil: köşesi kıvrık
   açık renk kağıt, birkaç satır, türü küçük etikette (`MD`, `PDF`). Bilinen adlı klasör (fikirler, araştırma, video…)
   VS Code'daki Material ikonları gibi kendi rengini ve klasörün önünde kendi işaretini alır; bilinmeyen klasör düz kalır.
