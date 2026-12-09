@@ -62,7 +62,17 @@ adresindeki kuralları oku ve uy."
   başlat düğmesi aynı ekranda iki ana düğme olarak durmaz. *(6 Aralık 2026, bir oyunun giriş ekranı: "hem devam et var
   hem maceraya başla var".)*
 - **Bir kaydın ayrıntısı listeyi bozmaz.** Ayrıntı yan pencerede, sağdan panelde ya da kendi sayfasında açılır; liste
-  yerinde kalır. Listenin içine gömülmez. *(26 Kasım 2026, Business.)*
+  yerinde kalır. Listenin içine gömülmez. Yan panel açıkken listede o kaydın satırı belli olur: hafif bir gri ve
+  solda ince bir vurgu çizgisi, seçili satırla aynı. Gri hafif olur: koyu temada tam gri blok siyah zeminde ağır durur;
+  zemin vurgu rengine de boyanmaz. Seçili satırın zemini hafif yuvarlak köşelidir (8px) ve bloğun kenarına ayırıcı çizgi değmez (üstünde de altında da);
+  art arda seçili satırlar tek blok olur:
+  aradaki köşeler kalkar ama satırları ayıran çizgi kalır, yalnız en üstün üst ve en altın alt köşeleri yuvarlak kalır, soldaki çizgi kesintisiz
+  uzar. Panelin
+  kapatma çarpısı kendi boş üst satırında değil, panelin başlık satırında, menünün (⋯) sağında durur. *(26 Kasım 2026,
+  Business; 9 Aralık 2026, Ajanda: "açık ya şu an, listede satır belli olsun"; "üstte bir boşluk var, çarpı üç noktanın
+  sağında olsa daha iyi"; gri zemin için "bu rengi beğenmedim pek", turuncu ton için "turuncu olmasın, gri olsun ama daha hafif"; "tekli seçimde yuvarlak olsun, birden fazla olunca
+  birlikte olanların üstü ve altındakiler yuvarlak olur ama birleşirler"; "daha az border radius, şu çizgileri görmek
+  istemiyorum"; birleşik blok için "aradaki çizgiler gözüksün".)*
 - **Düzenleme yerinde açılmaz.** Listedeki bir kaydı düzenlemek (ürün, şube, sipariş, ayar) satırı forma çevirmez,
   listenin üstünde ya da kartın içinde form kutusu açmaz. Masaüstünde sağdan panel, telefonda bottom sheet ya da tam
   ekran. Panel önce kaydı okur; **Düzenle** aynı panelde forma döner, **Kaydet / Vazgeç** okumaya geri getirir. Yeni kayıt
@@ -153,6 +163,14 @@ Bunların yerine:
 
 <!-- example: inputfocus -->
 
+- **Blok yazısında satırın yanında tutamaç olur, "+" olmaz.** Satırlardan oluşan bir yazı alanında (açıklama, not; alt
+  görev, madde, başlık satırları) türler `/` menüsünden ve satır başı kısayollarından (`[] `, `- `, `# `) seçilir. Ayrı
+  bir "+ Alt görev" düğmesi konmaz. Satırın üzerine gelince solunda tek bir tutamaç (⋮⋮) çıkar: sürükleyince satır yer
+  değiştirir, tıklayınca o satırın türünü değiştiren menü açılır; altına yeni satır eklemez. Tutamaç yazının hemen
+  yanında durur, panelin kenarına yapışmaz. *(9 Aralık 2026, Ajanda görev ayrıntısı: "+ alt görev yazmayan, Notion block
+  editor gibi olsun"; "+ değil tutamaç yapalım, basınca menü açılsın ve satırı değiştirsin, altına eklemesin, tutamaç
+  olarak da çalışsın"; "çok sola yakın".)*
+
 - **Bottom sheet her yerinden sürüklenir.** Telefonda alttan açılan katman (adı bottom sheet; "çekmece", "modal" denmez)
   yalnızca üstteki tutamaktan değil, içeriğin her yerinden çekilir. Tam açık değilken yukarı ya da aşağı kaydırmak içeriği
   değil sheet'i taşır, en üste kadar; tam açıkken aynı hareket içeriği kaydırır; içerik en baştayken aşağı çekmek sheet'i
@@ -186,15 +204,16 @@ Bunların yerine:
   (imleç üstündeyken beklenir, Geri al elden kaçmaz). Geri al onu eski hâline getirir. Tiklenen iş de
   olduğu yerde kalır, aşağı kaymaz; sıralama bir sonraki açılışta. Aynı ekranda başka bir bölüme geçen şey (odağa
   alınan iş, üstteki kutuya çıkan satır) oraya ışınlanmaz, kayarak gider; çevresindeki satırlar da yavaşça yer açar.
-  Gittiği bölümde en üste girer; bölüm kapalıysa başlığına yukarıdan düşen küçük bir etiketle ve açılana kadar kalan
-  bir sayıyla "buraya bir şey geldi" der. Aynı ekranda kalan taşımada eski yerinde "taşındı" satırı bırakılmaz: iş
+  Gittiği bölümde en üste girer; bölüm kapalıysa başlığının yanındaki sayı artar ve açılana kadar kalır. Sayı artarken
+  sayaç gibi döner (yeni rakam aşağıdan yukarı gelir); başlığın yanına gelen şeyin adı ya da ayrı bir etiket düşmez. Aynı ekranda kalan taşımada eski yerinde "taşındı" satırı bırakılmaz: iş
   ekranda zaten görünüyor, iki kez durur; geri götürmek gittiği yerden yapılır.
   *(6 Aralık 2026, Ajanda: "odağa giden de bir anda gidiyor, animasyonla oradan çıksın"; "bir madde bir yere taşınınca
   kaybolmasın, Kolodyon'da yaptığımız gibi şuraya taşındı diye görünsün, bir sonraki yenilemeye kadar geri al da olsun";
   "bir görevi yapınca aşağı akmasın, yerinde kalsın"; 8 Aralık 2026: taşındı satırı "10 saniye sonra falan gitsin,
   animasyonla"; 9 Aralık 2026: "aşağı atınca en üste gelsin", kapalıyken "yukarıdan buraya bir şey geldiğini gösteren
   bir micro interaction"; aynı gün, Diğer'den gündeme alınınca kalan satır için: "aynı sayfadalar ve duplicate
-  duruyor".)*
+  duruyor"; aynı gün, düşen ad için: "sağda bir şey çıkıyor, o çıkmasın, sadece animasyonla 1 2'ye dönüşsün, aşağıdan
+  yukarı, sayı artış animasyonu".)*
 - **Tiklenen iş çizilmez, soluklaşır.** Bitmiş görevin yazısının üstü çizilmez; tik ve soluk renk yeter. Çizgi uzun
   satırlarda okumayı bozar, bitmiş işler listesini karalanmış kâğıda çevirir. Soluklaşma bir anda olmaz: yazı soldan
   sağa kısa bir geçişle söner, tikin kısa bir sesi olur (hareket azaltma açıksa geçiş yok). *(9 Aralık 2026, Ajanda'nın
