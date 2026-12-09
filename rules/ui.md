@@ -129,6 +129,11 @@ Bunların yerine:
   açılır (telefonda bottom sheet), sil ve çık kırmızı. Bottom sheet içinde açılmayan popover kullanılmaz.
   *(8 Aralık 2026, Semt plan sayfası: üstte "Planlar", altında "Plan Detayı"; köşedeki popover menü bottom sheet içinde
   açılmadı; işlemler sayfa sonuna alındı, kullanıcı "üç nokta yine sağ üstte olsun" dedi.)*
+- **Açılır menü sığdığı yöne açılır.** Bir düğmenin altına açılan menü (kişi seç, gönder, ipucu) ekranın altına yakınsa
+  yukarı açılır; açmadan önce altta ne kadar yer kaldığı ölçülür, ekranın dışına taşan ya da kesilen menü olmaz. Kenara
+  yakın düğmede menü sağa ya da sola hizalanır. Her açılır menüde, özellikle listenin son satırlarında, denenir.
+  *(9 Aralık 2026, Ajanda görev satırı: listenin en altındaki kişi menüsü ekranın dışına açıldı; "en alttayken bunun
+  üstte çıkması lazım, bu tarz şeylerde hep dikkat etmemiz lazım".)*
 - **Kararı verilmiş şey oylama gibi çizilmez.** Her alanı belli olan kayıt (filmi, saati, yeri seçilmiş plan) "kararlaşan
   seçenek", "önerilere dön" kutularıyla değil, kendisi olarak görünür: görseli, büyük adı, günü, yeri. Oylama yalnızca açık
   alan varken. *(8 Aralık 2026: "baya kötü, zaten karar vermişiz".)*
@@ -185,6 +190,13 @@ Bunların yerine:
   kaybolmasın, Kolodyon'da yaptığımız gibi şuraya taşındı diye görünsün, bir sonraki yenilemeye kadar geri al da olsun";
   "bir görevi yapınca aşağı akmasın, yerinde kalsın"; 8 Aralık 2026: taşındı satırı "10 saniye sonra falan gitsin,
   animasyonla".)*
+- **Tiklenen iş çizilmez, soluklaşır.** Bitmiş görevin yazısının üstü çizilmez; tik ve soluk renk yeter. Çizgi uzun
+  satırlarda okumayı bozar, bitmiş işler listesini karalanmış kâğıda çevirir. *(9 Aralık 2026, Ajanda'nın geçmiş günleri: "tikli olan görevlerde çizgi
+  olmasın, rengi soluk yeter".)*
+- **Toplu iş sürerken ne yaptığını söyler.** Birden çok şeye birden uygulanan işlem (taşı, sil, tamamla) bitene kadar
+  ekranda ne olduğunu ve ne kadarının bittiğini gösterir ("Taşınıyor · İş 3/8"); yalnızca soluklaşan çubuk ya da hiçbir
+  şey olmaz. Sonuç ekranda görünmüyorsa (başka bir yere taşındıysa) bitince kısa bir onay çıkar. *(9 Aralık 2026,
+  Ajanda'da toplu seçimle board'a taşıma: "ekran bana bir şey vermiyor, tamamen taşınıncaya kadar o şey gözüksün".)*
 
 <!-- example: vanish -->
 
@@ -230,12 +242,17 @@ Bunların yerine:
 - **Arayüz kendini anlatır.** Ekrana nasıl kullanılacağını anlatan cümle yazılmaz ("bir gün seç, sonra…", "aklında bir
   şey yoksa şuna bak"): durum birkaç kelimeyle söylenir, ne yapılacağını düğme ve yerleşim gösterir. *(8 Aralık 2026:
   "bu kadar açıklamaya gerek yok, bunu hep yapıyorsun; basitçe durumu söylesen yeter, UI kendini anlatsın".)*
-- **Boş durum düz yazı değildir.** Liste boşken tek satır gri yazı konmaz: ortada o ekrana özel küçük bir çizim (o şeyin
+- **Boş liste boş kalmaz; boş durum düz yazı değildir.** Boş bir liste yalnız başlığı ve çizgisiyle bırakılmaz, her listede
+  boş durum tasarlanır (kullanıcı ilk kez açtığında, filtre ya da board değiştirince, son kaydı silince). Boş durum yalnız
+  yükleme bittikten sonra, gerçekten kayıt yoksa görünür; yüklenirken listenin yerinde sönük iskelet satırlar durur, "boş"
+  bir an görünüp sonra kayıtlarla yer değiştirmez (9 Aralık 2026: "loading olurken empty state görünmemeli"). Tek satır
+  gri yazı da konmaz: ortada o ekrana özel küçük bir çizim (o şeyin
   kendi nesnesi: plan için takvim yaprağı, liste için boş raf; temanın renkleriyle, süs parıltı yok), altında yalnızca
   durumu söyleyen kısa yazı ("Henüz planın yok"), açıklama cümlesi yok; bu yazı sönük ve bölüm başlığından küçük, başlıkla
   aynı yazı ağırlığında olmaz (yan yana iki başlık göz yorar, 8 Aralık 2026); boş alana dokunmak ilk kaydı başlatır. Hazır
   stok çizim ya da herkese aynı ikon değil. *(8 Aralık 2026, plan listesi: "Henüz planın yok…" yazısı beğenilmedi, "bir
-  çizim falan olması lazım"; çizimin altındaki iki cümlelik açıklama da fazla bulundu.)*
+  çizim falan olması lazım"; çizimin altındaki iki cümlelik açıklama da fazla bulundu. 9 Aralık 2026, Ajanda'da boş
+  board: "Gündem" başlığı ve altında yalnız çizgi; "boşsa empty state göstermemiz lazım".)*
 - **Halka ve çerçeve seçimdir; öne çıkarmak başka yolla.** Takvimde bugün, öne çıkan bir gün ya da öğe çerçeve, halka ya da
   vurgu renginde dolguyla işaretlenmez, seçili sanılır. Bugün yalnız yazı rengiyle; öne çıkan şey kendi içeriğiyle (büyük
   afiş, ikiye bölünmüş kutu, biraz büyük ve gölgeli); aynı şey için altında ayrı bir kart açılmaz, fazla. *(8 Aralık 2026, vizyon takvimi: bugünün
