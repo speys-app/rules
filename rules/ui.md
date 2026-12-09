@@ -186,13 +186,20 @@ Bunların yerine:
   (imleç üstündeyken beklenir, Geri al elden kaçmaz). Geri al onu eski hâline getirir. Tiklenen iş de
   olduğu yerde kalır, aşağı kaymaz; sıralama bir sonraki açılışta. Aynı ekranda başka bir bölüme geçen şey (odağa
   alınan iş, üstteki kutuya çıkan satır) oraya ışınlanmaz, kayarak gider; çevresindeki satırlar da yavaşça yer açar.
+  Gittiği bölümde en üste girer; bölüm kapalıysa başlığına yukarıdan düşen küçük bir etiketle ve açılana kadar kalan
+  bir sayıyla "buraya bir şey geldi" der. Aynı ekranda kalan taşımada eski yerinde "taşındı" satırı bırakılmaz: iş
+  ekranda zaten görünüyor, iki kez durur; geri götürmek gittiği yerden yapılır.
   *(6 Aralık 2026, Ajanda: "odağa giden de bir anda gidiyor, animasyonla oradan çıksın"; "bir madde bir yere taşınınca
   kaybolmasın, Kolodyon'da yaptığımız gibi şuraya taşındı diye görünsün, bir sonraki yenilemeye kadar geri al da olsun";
   "bir görevi yapınca aşağı akmasın, yerinde kalsın"; 8 Aralık 2026: taşındı satırı "10 saniye sonra falan gitsin,
-  animasyonla".)*
+  animasyonla"; 9 Aralık 2026: "aşağı atınca en üste gelsin", kapalıyken "yukarıdan buraya bir şey geldiğini gösteren
+  bir micro interaction"; aynı gün, Diğer'den gündeme alınınca kalan satır için: "aynı sayfadalar ve duplicate
+  duruyor".)*
 - **Tiklenen iş çizilmez, soluklaşır.** Bitmiş görevin yazısının üstü çizilmez; tik ve soluk renk yeter. Çizgi uzun
-  satırlarda okumayı bozar, bitmiş işler listesini karalanmış kâğıda çevirir. *(9 Aralık 2026, Ajanda'nın geçmiş günleri: "tikli olan görevlerde çizgi
-  olmasın, rengi soluk yeter".)*
+  satırlarda okumayı bozar, bitmiş işler listesini karalanmış kâğıda çevirir. Soluklaşma bir anda olmaz: yazı soldan
+  sağa kısa bir geçişle söner, tikin kısa bir sesi olur (hareket azaltma açıksa geçiş yok). *(9 Aralık 2026, Ajanda'nın
+  geçmiş günleri: "tikli olan görevlerde çizgi olmasın, rengi soluk yeter"; aynı gün: "siyah oluyor ya, animasyonla
+  olsun, yazı soldan sağa kararabilir", "tiklemenin bir sesi olsun".)*
 - **Toplu iş sürerken ne yaptığını söyler.** Birden çok şeye birden uygulanan işlem (taşı, sil, tamamla) bitene kadar
   ekranda ne olduğunu ve ne kadarının bittiğini gösterir ("Taşınıyor · İş 3/8"); yalnızca soluklaşan çubuk ya da hiçbir
   şey olmaz. Sonuç ekranda görünmüyorsa (başka bir yere taşındıysa) bitince kısa bir onay çıkar. *(9 Aralık 2026,
