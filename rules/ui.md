@@ -228,6 +228,13 @@ Bunların yerine:
 
 <!-- example: sheet -->
 
+- **Bottom sheet'in arkası bulanıklaşmaz, yalnız kararır.** Açılan bottom sheet ya da pencerenin arkasındaki katman düz
+  yarı saydam siyahtır (`bg-black/50` gibi); `backdrop-blur` ya da `backdrop-filter: blur` konmaz. Yazdıkça uzayan
+  metin sheet'i yukarı doğru büyütür, altındaki düğmeleri klavyenin arkasına itmez. Sheet'i açan yüzen düğme (FAB)
+  sheet açıkken gizlenir. *(10 Aralık 2026, Ajanda: "arkayı bulanıklaştırmayalım, hiçbir zaman güzel durmuyor, sadece
+  karartalım"; yazı uzayınca çipler klavyenin altında kaldı, "bottom sheet uzasın"; "+'ya basınca FAB'ın gizlenmesi
+  daha iyi olur".)*
+
 - **Yana kaydırılan şerit dikeyde oynamaz.** Yatay kaydırılan satır (kart, fotoğraf, çip şeridi) yalnız yana kayar.
   `overflow-x: auto` tek başına yazılmaz: CSS'te bir eksen `auto` olunca öteki `visible` kalamaz, o da `auto`'ya döner;
   kartın kenarlığı, gölgesi ya da alt boşluğu bir piksel taşsa şerit yukarı aşağı da kıpırdar. Yanına `overflow-y: hidden`,
@@ -271,9 +278,11 @@ Bunların yerine:
 
 - **Uzun sayfada üst çubuk aşağı kaydırınca gizlenir, yukarı kaydırınca döner.** Sekme şeridi (Bugün, Planlar gibi)
   yerinde, tepeye yapışık kalır; gizlenen yalnız onun üstündeki satırdır. Yan sütun (etiketler, listeler) sayfayla
-  kaymaz, başlığın hemen altına yapışır; uzun olursa ilk birkaç satırdan sonra "n daha" ile açılır. *(10 Aralık 2026,
+  kaymaz, başlığın hemen altına yapışır; uzun olursa ilk birkaç satırdan sonra "n daha" ile açılır. Telefonda sekmeler
+  alttaysa üstte tek satır kalır; o satır gizlenmez, yerinde durur. *(10 Aralık 2026,
   Ajanda: "aşağı kaydırırken header gitsin, tekrar yukarı kaydırırken görünsün"; "Bugün Planlar olan şey kalsın
-  yukarıda ama o sticky olsun"; "sağ taraf sabit mi kalsa, bir daha fazla butonu koyarız".)*
+  yukarıda ama o sticky olsun"; "sağ taraf sabit mi kalsa, bir daha fazla butonu koyarız"; telefonda: "üstteki header
+  sabit kalsın, zaten bir tane".)*
 
 - **Telefon uygulamasında hiçbir şey saatin ve ana ekran çizgisinin altına girmez.** Ekranın en üstündeki öğe (başlık,
   geri oku, sekme şeridi) durum çubuğunun altından başlar (`env(safe-area-inset-top)`); kaydırınca içerik saatin
@@ -349,6 +358,17 @@ Bunların yerine:
   zeminde yama gibi durur. İz, dolu kısım ve tutamaç projenin renkleriyle çizilir (WebKit `::-webkit-slider-runnable-track`
   ve `-thumb`, Firefox `::-moz-range-track` ve `-progress`); iki temada da bakılır. *(6 Aralık 2026, ses seviyesi kaydırıcısı:
   "arka planını unutabiliyorsun".)*
+- **Telefon uygulamasında sistem çubukları uygulamanın zemin rengindedir.** Üstteki durum çubuğu (saat, pil) ve
+  Android'in alttaki gezinme çubuğu sayfanın arka plan rengini alır, ikonları o zeminde okunan tonda olur; açık ve koyu
+  temada ayrı ayrı, tema değişince yeniden. Renk ikinci kez elle yazılmaz, sayfanın tema değişkeninden okunur. Açılış
+  ekranında da çubuklar açılış zemininin rengindedir; üstte ya da altta başka renkte şerit kalmaz. Telefona çıkan her
+  ayrı uygulamada baştan yapılır. **Durum çubuğunun payı tek yerden bırakılır:** ya başlık kendi üst boşluğunu verir
+  (`env(safe-area-inset-top)`) ya da sayfa çubuğun altından başlatılır; ikisi birden yapılırsa başlığın üstünde boş bir
+  şerit kalır. Durum çubuğu eklentisini kurmak bile sayfanın yerini değiştirebilir (Capacitor'ınki varsayılan olarak
+  sayfayı çubuğun arkasına çeker): sayfanın yeri uygulamanın yerel ayarında açıkça yazılır (`overlaysWebView`), kardeş
+  uygulamayla aynı. Çubukların rengi değiştirilirken sayfanın yeri değiştirilmez; değişiklikten sonra telefonda en üste bakılır. *(10 Aralık 2026, Ajanda'nın telefon uygulamasında çubuklar sistemin renginde
+  kalmıştı: "uygulamanın arka plan rengini status bar'a falan uygulayalım, bunu Speys'te yapmıştık"; aynı gün çubuğu
+  boyarken sayfa da aşağı itilince üstte boşluk çıktı: "yukarıdan böyle boşluk geldi".)*
 
 ## 5. Seçiciler, ikonlar, profil
 
