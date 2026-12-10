@@ -398,6 +398,80 @@ function StripDemo({ fixed }: { fixed: boolean }) {
   );
 }
 
+const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const foldTr = (x: string) => x.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+/** A month chosen from a long list: scrolled to (don't) or typed into (do). */
+function MonthPick({ typed }: { typed: boolean }) {
+  const [value, setValue] = useState(0);
+  const [text, setText] = useState(MONTHS[0]);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const q = foldTr(query.trim());
+  const shown = MONTHS.map((m, i) => ({ m, i })).filter(
+    ({ m, i }) => !typed || !q || foldTr(m).includes(q) || String(i + 1).startsWith(q),
+  );
+  const pick = (i: number) => {
+    setValue(i);
+    setText(MONTHS[i]);
+    setQuery("");
+    setOpen(false);
+  };
+  return (
+    <div className="ex-card" style={{ position: "relative" }}>
+      <span className="ex-title">Doğum günü</span>
+      {typed ? (
+        <input
+          className="ex-input"
+          value={text}
+          onFocus={(e) => {
+            e.target.select();
+            setOpen(true);
+          }}
+          onBlur={() => {
+            setOpen(false);
+            setText(MONTHS[value]);
+            setQuery("");
+          }}
+          onChange={(e) => {
+            setText(e.target.value);
+            setQuery(e.target.value);
+            setOpen(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && shown[0]) {
+              e.preventDefault();
+              pick(shown[0].i);
+            }
+          }}
+          aria-label="Ay"
+        />
+      ) : (
+        <button type="button" className="ex-input" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => setOpen((o) => !o)}>
+          {MONTHS[value]} ▾
+        </button>
+      )}
+      {open && (
+        <ul className="ex-list" style={{ maxHeight: 112, overflowY: "auto", border: "1px solid var(--border)", borderRadius: 8, padding: "0.3rem 0.5rem" }}>
+          {shown.map(({ m, i }) => (
+            <li key={m}>
+              <button
+                type="button"
+                className="ex-bare"
+                style={{ cursor: "pointer", textAlign: "left", color: i === value ? "var(--text)" : undefined }}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => pick(i)}
+              >
+                {m}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /** Both states at once: as it stands and with the pointer over it. */
 function HoverStates({ flip }: { flip: boolean }) {
   return (
@@ -423,6 +497,12 @@ const PeopleIcon = () => (
 );
 
 const EXAMPLES: Record<string, Pair> = {
+  combobox: {
+    dont: <MonthPick typed={false} />,
+    dontNote: "Aralık için liste açılır, on bir ayın altına kaydırılır.",
+    do: <MonthPick typed />,
+    doNote: "Kutuya \"ara\" ya da \"12\" yazılır, Enter; liste yazdıkça daralır.",
+  },
   edit: {
     dont: (
       <div className="ex-card">

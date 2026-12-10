@@ -83,6 +83,11 @@ adresindeki kuralları oku ve uy."
   "çok sıkışık duruyor", "bu sefer de sıkışık oldu", "yukarıdan biraz boşluk verelim", "rengi farklı olsun, bu gri
   zaten soldaki liste seçiminin grisi"; arduvaz tonu için "kötü oldu bu renkte"; sütunun çekilmesi için "anlık flick",
   "çok ince uzun bir şey olup gidiyor gibi, oranın üzerine açılsın".)*
+- **Takvimdeki öğe önce takvimde açılır.** Takvimde (ızgara, ay, liste) bir öğeye dokunmak kişiyi başka bir uygulamaya ya
+  da sayfaya atmaz: önce takvimin içinde küçük bir pencere açılır (geniş ekranda ortada, telefonda bottom sheet): ne olduğu,
+  nereden geldiği, günü ve saati. Öğenin kendi sayfası o penceredeki tek düğmeyle açılır. Başka uygulamadan gelen öğe
+  (plan, görev, ders, namaz vakti) de, kişinin kendi etkinliği de aynı. *(10 Aralık 2026, Takvim: "Cuma'ya basınca önce bu
+  açılsın, kaçta olduğunu göreyim"; "takvimdeki her şey önce takvimde görünmeli, sonra detayını açmalı".)*
 - **Düzenleme yerinde açılmaz.** Listedeki bir kaydı düzenlemek (ürün, şube, sipariş, ayar) satırı forma çevirmez,
   listenin üstünde ya da kartın içinde form kutusu açmaz. Masaüstünde sağdan panel, telefonda bottom sheet ya da tam
   ekran. Panel önce kaydı okur; **Düzenle** aynı panelde forma döner, **Kaydet / Vazgeç** okumaya geri getirir. Yeni kayıt
@@ -108,6 +113,14 @@ adresindeki kuralları oku ve uy."
 - **Tarayıcının kendi seçim kutusu da yok.** Ham `<select>` her işletim sisteminde başka ve ürüne yabancı görünür; projenin
   kendi seçim bileşeni kullanılır: kutu ve açılan liste ürünün renklerinde, seçili seçenek işaretli, klavyeyle gezilir.
   *(28 Kasım 2026, Business menü tablosu: "çok çirkin", "bize özgü bir şey".)*
+- **Uzun listeden seçim combobox'la.** Kaydırarak aranacak kadar uzun liste (ay, il, ilçe, ülke, saat dilimi) yazılarak
+  süzülen bir kutuyla seçilir: kutuya yazınca liste başı tutanlara, sonra içinde geçenlere daralır; Enter ya da Tab
+  işaretliyi alır, Escape eski seçimi geri koyar. Türkçe harfler ve büyük-küçük fark etmez ("aralik" Aralık'ı bulur);
+  ayın numarası gibi başka sözcükler de bulur ("12" Aralık). Seçim kutusu yalnızca birkaç sabit seçenek için (rol,
+  görünürlük). *(10 Aralık 2026, Takvim doğum günü penceresi: "bu tarz şeylerde combobox kullanalım ki Aralık'ı falan
+  aramak zorunda olmayayım".)*
+
+<!-- example: combobox -->
 
 ## 2. Görünüm: yapay zekâ işi gibi durmasın
 
@@ -158,6 +171,11 @@ Bunların yerine:
   altındaki kişi menüsü ekranın dışına açıldı; "en alttayken bunun üstte çıkması lazım, bu tarz şeylerde hep dikkat
   etmemiz lazım". 10 Aralık 2026, Ajanda yan paneli: son satırdaki `/` menüsü panelin altında kesildi; "aşağıda yer
   yokken yukarıda açılmalı, bunu genel Speys rules'a yaz".)*
+- **Pencerenin içindeki açılır liste pencereye sıkışmaz.** Popup ya da bottom sheet içindeki seçim listesi, öneri listesi
+  ya da menü sayfanın en üst katmanında (portal) çizilir, pencerenin üstünde durur; pencerenin kaydırılan gövdesi onu
+  kesmez, liste yer yoksa pencerenin dışına doğru açılır. Listeye tıklamak pencereyi kapatmaz, Escape önce yalnızca
+  listeyi kapatır. *(10 Aralık 2026, Takvim doğum günü penceresi: ay listesi pencerenin içinde yarısı kesik açıldı;
+  "popup'ın üstünde açılsın".)*
 - **Kararı verilmiş şey oylama gibi çizilmez.** Her alanı belli olan kayıt (filmi, saati, yeri seçilmiş plan) "kararlaşan
   seçenek", "önerilere dön" kutularıyla değil, kendisi olarak görünür: görseli, büyük adı, günü, yeri. Oylama yalnızca açık
   alan varken. *(8 Aralık 2026: "baya kötü, zaten karar vermişiz".)*

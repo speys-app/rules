@@ -20,6 +20,11 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
 - **Ekranda görünen metin dile göre kalır.** Türkçe arayüz metni Türkçe yazılır; projenin çeviri kuralı varsa ona uyulur.
   Marka ve ürün adları (Oyundaş, Semt) ve var olan ürün kimlikleri (oyun kimlikleri, `mayin-tarlasi` gibi rota adları)
   olduğu gibi kalır.
+- **Ürünün adı depoda ve adreste de ürünün adıdır.** Türkçe bir ürün adı İngilizce teknik ad kuralına girmez: depo, klasör
+  ve adres ürünün adıyla yazılır (`speys-semt` ve `/semt` gibi `speys-imsakiye` ve `/imsakiye`), İngilizce karşılık
+  uydurulmaz (`speys-prayer-times`, `/prayer-times` değil). Ürünün içindeki kod, servis ve alan adları yine İngilizce.
+  *(10 Aralık 2026, İmsakiye `prayer-times` adıyla açılmıştı: "adı direkt imsakiye olsun, hem repo olarak hem de
+  kullanım açısından".)*
 - **Var olan Türkçe adlara kendiliğinden dokunulmaz.** Yeniden adlandırma istenirse ayrı iş. Kod yorumları dosyanın mevcut
   diline uyar.
 - **Dışarıya açılan ad İngilizce, içerisi Türkçe olsa bile.** Başka uygulamaların ya da paketlerin kullandığı her ad (SDK
@@ -72,6 +77,12 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
   yazılmaz: yayın betiği her paket klasörünü depo sanar, uzak depoyu bulamayan kurulum düşer.
   *(10 Aralık 2026: yeni bir uygulama klasörü depo olmadan paket listesine girdi, yayın betiği "not a git repository"
   ile yarıda kaldı; "yeni proje açarken her zaman git init yap".)*
+- **Speys uygulamasının uzak deposu baştan `speys-app`'te.** Yeni bir Speys uygulaması ya da paketi `git init` edildiği
+  işte `origin`'ini de alır: `git@github.com:speys-app/<klasör adı>.git`. Kişisel hesaba ya da başka bir organizasyona
+  açılmaz; GitHub'daki depo henüz yoksa da adres yazılır. Push edilmez: ilk push ve deponun GitHub'da açılması sahibinin
+  sözüyle. Başkasının ürünü (müşteri, ortak) kendi sahibinin hesabında kalır.
+  *(10 Aralık 2026: beş uygulama klasörünün deposu vardı ama uzak deposu yoktu; "Speys app'leri bunlar, direkt speys-app'e
+  origin olarak ekle ama pushlama".)*
 - **Her uygulamanın kendi portu var.** Ayrı uygulamaların `dev` betiği sabit, uygulamaya ait bir portta açar (onar onar,
   5020'den başlayarak); hangi uygulamanın hangi portta olduğu tek bir kayıtta durur ve yeni uygulamanın portu önce oraya
   yazılır. Giriş (Firebase oturumu) tarayıcıda adrese, yani porta bağlıdır: ortak listeden "ilk boş port" alan iki uygulama
