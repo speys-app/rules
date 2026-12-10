@@ -73,6 +73,16 @@ adresindeki kuralları oku ve uy."
   sağında olsa daha iyi"; gri zemin için "bu rengi beğenmedim pek", turuncu ton için "turuncu olmasın, gri olsun ama daha hafif"; "tekli seçimde yuvarlak olsun, birden fazla olunca
   birlikte olanların üstü ve altındakiler yuvarlak olur ama birleşirler"; "daha az border radius, şu çizgileri görmek
   istemiyorum"; birleşik blok için "aradaki çizgiler gözüksün".)*
+  Yan panel açılınca sayfa sıkışmaz: liste yalnız panelin kapattığı kadar daralır, panelin kenarına değmez (arada boşluk
+  kalır); ekran ikisine yetmiyorsa panel yan sütunun (etiketler, filtreler) üstüne açılır: sütun genişliğini ve yerini
+  korur, panelin altında solar; daralıp incelerek ya da bir anda kaybolarak gitmez (ikisi de liste satırlarını bir an
+  oynatır). Panelin üst
+  kısmı (başlık, alanlar) panelin tepesine yapışmaz, gövdeyle aynı zeminde ince bir çizgiyle ayrılır; ayrı
+  bir zemin rengi almaz (gri, listedeki seçili satırın grisiyle karışır; serin arduvaz tonu da beğenilmedi); alanlar başlığın altında yan
+  yana kutular olur, boş olan kesik kenarlı. *(10 Aralık 2026, Ajanda: "sadece liste sıkışmasın görevler de sıkışsın",
+  "çok sıkışık duruyor", "bu sefer de sıkışık oldu", "yukarıdan biraz boşluk verelim", "rengi farklı olsun, bu gri
+  zaten soldaki liste seçiminin grisi"; arduvaz tonu için "kötü oldu bu renkte"; sütunun çekilmesi için "anlık flick",
+  "çok ince uzun bir şey olup gidiyor gibi, oranın üzerine açılsın".)*
 - **Düzenleme yerinde açılmaz.** Listedeki bir kaydı düzenlemek (ürün, şube, sipariş, ayar) satırı forma çevirmez,
   listenin üstünde ya da kartın içinde form kutusu açmaz. Masaüstünde sağdan panel, telefonda bottom sheet ya da tam
   ekran. Panel önce kaydı okur; **Düzenle** aynı panelde forma döner, **Kaydet / Vazgeç** okumaya geri getirir. Yeni kayıt
@@ -140,10 +150,14 @@ Bunların yerine:
   *(8 Aralık 2026, Semt plan sayfası: üstte "Planlar", altında "Plan Detayı"; köşedeki popover menü bottom sheet içinde
   açılmadı; işlemler sayfa sonuna alındı, kullanıcı "üç nokta yine sağ üstte olsun" dedi.)*
 - **Açılır menü sığdığı yöne açılır.** Bir düğmenin altına açılan menü (kişi seç, gönder, ipucu) ekranın altına yakınsa
-  yukarı açılır; açmadan önce altta ne kadar yer kaldığı ölçülür, ekranın dışına taşan ya da kesilen menü olmaz. Kenara
-  yakın düğmede menü sağa ya da sola hizalanır. Her açılır menüde, özellikle listenin son satırlarında, denenir.
-  *(9 Aralık 2026, Ajanda görev satırı: listenin en altındaki kişi menüsü ekranın dışına açıldı; "en alttayken bunun
-  üstte çıkması lazım, bu tarz şeylerde hep dikkat etmemiz lazım".)*
+  yukarı açılır; açmadan önce altta ne kadar yer kaldığı ölçülür, ekranın dışına taşan ya da kesilen menü olmaz. Yer
+  ekrana göre değil, menüyü içine alan kaydırılan alana göre ölçülür (yan panel, pencere, kart): panelin altında kesilen
+  menü de taşmış sayılır. Yazarken açılan menüler (`/` komutları, @ kişi seçimi) de buna dahildir. Uygulama bunu her
+  menüde ayrı ayrı yazmaz, ortak bir menü bileşeninde ölçer. Kenara yakın düğmede menü sağa ya da sola hizalanır. Her
+  açılır menüde, özellikle listenin son satırlarında, denenir. *(9 Aralık 2026, Ajanda görev satırı: listenin en
+  altındaki kişi menüsü ekranın dışına açıldı; "en alttayken bunun üstte çıkması lazım, bu tarz şeylerde hep dikkat
+  etmemiz lazım". 10 Aralık 2026, Ajanda yan paneli: son satırdaki `/` menüsü panelin altında kesildi; "aşağıda yer
+  yokken yukarıda açılmalı, bunu genel Speys rules'a yaz".)*
 - **Kararı verilmiş şey oylama gibi çizilmez.** Her alanı belli olan kayıt (filmi, saati, yeri seçilmiş plan) "kararlaşan
   seçenek", "önerilere dön" kutularıyla değil, kendisi olarak görünür: görseli, büyük adı, günü, yeri. Oylama yalnızca açık
   alan varken. *(8 Aralık 2026: "baya kötü, zaten karar vermişiz".)*
@@ -162,6 +176,17 @@ Bunların yerine:
   kutusu: "primary renkte border'ı hiç sevmiyorum, hiç güzel durmuyor".)*
 
 <!-- example: inputfocus -->
+
+- **Örnek metin genel olur, konuşmadaki örnek değil.** Yer tutucu, ipucu ve boş durum yazısı, istek yazılırken verilen
+  örneği (bir uygulamanın, müşterinin, kişinin adı) olduğu gibi kullanmaz; o örnek bir kişinin verisidir, herkes görür.
+  Yerine alanın ne aldığını söyleyen genel ifade yazılır ("Uygulama, müşteri ya da konu"). Kişinin yazdığına bağlı ipucu
+  onun yazdığını gösterir (`#{id}`); boşken genel cümle. *(10 Aralık 2026, Ajanda'nın etiket penceresi: istekteki örnek ad
+  ve etiket yer tutucuya ve ipucuna yazılmıştı: "verdiğim örneği yazma, daha genel bir şey bul".)*
+
+- **Olanı söyleyen toast yok.** Yapılan işin sonucu ekranda görünüyorsa (satır listeden gitti, etiket satıra geldi,
+  sayı arttı) "eklendi", "taşındı" diye toast çıkmaz; sonuç yerinde görünür. Toast yalnızca olmayanı söyler: hata, ya da
+  sonucu ekranda görünmeyen bir şey. *(10 Aralık 2026, Ajanda'da göreve sürükle-bırakla etiket eklenince "… etiketi
+  eklendi" toast'u çıktı: "böyle bir toast kullanmıyoruz hiçbir yerde".)*
 
 - **Blok yazısında satırın yanında tutamaç olur, "+" olmaz.** Satırlardan oluşan bir yazı alanında (açıklama, not; alt
   görev, madde, başlık satırları) türler `/` menüsünden ve satır başı kısayollarından (`[] `, `- `, `# `) seçilir. Ayrı
@@ -225,6 +250,12 @@ Bunların yerine:
   Ajanda'da toplu seçimle board'a taşıma: "ekran bana bir şey vermiyor, tamamen taşınıncaya kadar o şey gözüksün".)*
 
 <!-- example: vanish -->
+
+- **Uzun sayfada üst çubuk aşağı kaydırınca gizlenir, yukarı kaydırınca döner.** Sekme şeridi (Bugün, Planlar gibi)
+  yerinde, tepeye yapışık kalır; gizlenen yalnız onun üstündeki satırdır. Yan sütun (etiketler, listeler) sayfayla
+  kaymaz, başlığın hemen altına yapışır; uzun olursa ilk birkaç satırdan sonra "n daha" ile açılır. *(10 Aralık 2026,
+  Ajanda: "aşağı kaydırırken header gitsin, tekrar yukarı kaydırırken görünsün"; "Bugün Planlar olan şey kalsın
+  yukarıda ama o sticky olsun"; "sağ taraf sabit mi kalsa, bir daha fazla butonu koyarız".)*
 
 - **Telefon uygulamasında hiçbir şey saatin ve ana ekran çizgisinin altına girmez.** Ekranın en üstündeki öğe (başlık,
   geri oku, sekme şeridi) durum çubuğunun altından başlar (`env(safe-area-inset-top)`); kaydırınca içerik saatin
@@ -346,6 +377,13 @@ Bunların yerine:
   dizilen yüzler başlığı kesti.)*
   *(8 Aralık 2026, Semt yeni plan: ikon + yazı satırları ve renkli "Arkadaşlarını bu plana ekle" kartı "çok çirkin";
   örnek gösterilen afiş yelpazeli "Yeni neler izlesem?" kartı: "görselli div her zaman şu tarz olmalı".)*
+- **Kart içeriktir, sayfanın kendi bilgisi değil.** Bir kaydın sayfasında kaydın kendisine ait olanlar (ad, gün,
+  kimler var, paylaş bağlantısı, menü) kart olmaz: sayfanın üstünde kendi alanında, kenarlıksız, birkaç satırda durur;
+  altında ince bir çizgi. Kart yalnızca o kaydın içindekiler içindir (bir akşam planındaki film, yemek). Listenin
+  sonundaki "ekle" de dolu kart gibi durmaz: kesik kenarlı, zemin renginde boş bir yer, sıradaki kartın geleceği yer.
+  Her şey aynı kart olunca hiçbiri öne çıkmaz. *(10 Aralık 2026, Semt grup planı: içerik, "Bu plana ekle", Kimler
+  geliyor ve paylaş alt alta aynı kartlar: "her şey aynı kart olduğu için belli olmuyor; yukarının kendi alanı olması
+  lazım".)*
 - **Dosya ve klasör nesne gibi görünür.** Büyük ızgarada belge, stok çizgi ikon (gri `FileText`) değil: köşesi kıvrık
   açık renk kağıt, birkaç satır, türü küçük etikette (`MD`, `PDF`). Bilinen adlı klasör (fikirler, araştırma, video…)
   VS Code'daki Material ikonları gibi kendi rengini ve klasörün önünde kendi işaretini alır; bilinmeyen klasör düz kalır.

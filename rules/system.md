@@ -66,11 +66,22 @@ Claude'a vermek için: "Kod işinden önce https://rules.speys.site/system.md ad
 
 ## 5. Yerel geliştirme
 
-- **Dev komutu dolu porta takılmaz.** `dev` betiği sabit tek port vermez: backend'in CORS listesinde olan portlardan ilk boş
-  olanı seçer, hangisinde açıldığını yazar. Ana uygulamanın, panelin ve backend'in portları listede yoktur, elle verilse de
-  açılmaz. Liste dışı porta düşülmez: orada her API isteği CORS'tan döner. Portun boş olduğu dinlemeyi deneyerek değil,
-  bağlanmayı deneyerek anlaşılır (Bun'da deneme amaçlı `listen` dolu portta da başarılı oldu, ikinci sunucu ana uygulamanın
-  portunda açıldı). *(4 Aralık 2026: ortak dev portu doluyken yeni uygulama `EADDRINUSE` ile açılmadı.)*
+- **Yeni proje açılırken git deposu da açılır.** Yeni uygulama ya da paket klasörü kurulduğu işte `git init` edilir
+  (dal `main`), `.gitignore` ile birlikte; depo olmadan dosya yazılmaya devam edilmez. Paket olarak ana uygulamaya
+  giren proje (`git+ssh://…` bağımlılık) GitHub'daki deposu açılıp ilk push yapılmadan ana uygulamanın paket listesine
+  yazılmaz: yayın betiği her paket klasörünü depo sanar, uzak depoyu bulamayan kurulum düşer.
+  *(10 Aralık 2026: yeni bir uygulama klasörü depo olmadan paket listesine girdi, yayın betiği "not a git repository"
+  ile yarıda kaldı; "yeni proje açarken her zaman git init yap".)*
+- **Her uygulamanın kendi portu var.** Ayrı uygulamaların `dev` betiği sabit, uygulamaya ait bir portta açar (onar onar,
+  5020'den başlayarak); hangi uygulamanın hangi portta olduğu tek bir kayıtta durur ve yeni uygulamanın portu önce oraya
+  yazılır. Giriş (Firebase oturumu) tarayıcıda adrese, yani porta bağlıdır: ortak listeden "ilk boş port" alan iki uygulama
+  sırayla açılınca yer değiştirir ve ikisi de çıkış yapmış görünür. Kendi portu doluysa betik birkaç yedek porttan ilk boşa
+  düşer ve girişin orada ayrı olduğunu yazar; dolu porta takılıp kalmaz. Backend'in CORS listesinde bu aralığın her portu
+  `localhost` ve `my.localhost` için vardır; listede olmayan porta düşülmez (orada her API isteği CORS'tan döner). Ana
+  uygulamanın, panelin ve backend'in portları elle verilse de açılmaz. Portun boş olduğu dinlemeyi deneyerek değil,
+  bağlanmayı deneyerek anlaşılır (Bun'da deneme amaçlı `listen` dolu portta da başarılı oldu, ikinci sunucu ana
+  uygulamanın portunda açıldı). *(4 Aralık 2026: ortak dev portu doluyken yeni uygulama `EADDRINUSE` ile açılmadı;
+  10 Aralık 2026: iki uygulama birlikte açılınca girişler sürekli düştü, "her uygulamaya kendi portu", 3000'li portlar yok.)*
 
 ## 6. İçe aktarmalar
 
