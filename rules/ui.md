@@ -37,11 +37,21 @@ adresindeki kuralları oku ve uy."
   İşletmenin ya da çalışma alanının ayarları "İşletme Profili" gibi kendi adıyla alt çubukta (telefon) ya da kenar
   çubuğunda durur; sağ üstte dişli olarak durmaz. *(2 Aralık 2026, Business: "sağ üstteki ayarlar mekânın ayarları, garip
   oluyor; benim profilim sağ üstte olsun".)*
+- **Telefonda gezinme alt çubukta, soldan açılan menü yok.** Telefonda uygulamanın bölümleri alttaki çubukta sekme olur;
+  başlıkta hamburger düğmesi ve soldan kayan menü (drawer) olmaz. Geniş ekrandaki kenar çubuğunun içeriği telefonda kendi
+  sekmesinin sayfasına taşınır. Sekme sayfasında geri oku yoktur, alt sayfada vardır. Tablette kenar çubuğu çekmece
+  olarak kalabilir. *(11 Aralık 2026, Takvim: "appbar yapmak istiyorum, mobilde sol panel menüsü hiç sevmem".)*
 - **Hesabı silmek göze batmaz.** Hesap sayfasının en altında küçük gri bağlantı; açılan pencerede kelime yazarak onay.
   Çıkışın yanında kırmızı satır ya da kart olmaz. *(2 Aralık 2026: "hesabımı sil neden bu kadar kolayda".)*
 - **Giriş tek ekran, girişliyken onun hâli.** Başka bir uygulamanın "X ile giriş"i, kişi zaten girişliyse ayrı bir onay
   sayfası açmaz: aynı giriş ekranı "Hesabını seç" hâline geçer (hesabın satırı, "Başka hesapla gir"), Google'ın hesap
   seçicisi gibi. *(2 Aralık 2026: "normal giriş ekranından farklı olmasın, zaten girişliyse bir state gibi olsun".)*
+  Giriş isteyen uygulama başka bir şirketinse hesap seçiminden sonra izin ekranı gelir, Google'ınki gibi: aynı giriş
+  ekranının dilinde, üstte "X × uygulama", hangi hesapla, uygulamanın neleri göreceği satır satır, gizlilik politikası,
+  İptal / İzin ver. İzin bir kez sorulur; verilen izin hesabın bağlantılar listesinde "X ile girdiğin uygulamalar"
+  olarak durur, kaldırılınca bir sonraki girişte yeniden sorulur. Kendi uygulamalarımızda izin ekranı olmaz, o listede
+  de görünmezler: onlar ürünün kendisi. *(10 Aralık 2026: "hesap seçme, yukarıda X × uygulama;
+  sonrasında Google gibi bir ekran çıksın, bunlara erişecek ok mu".)*
 - **Arama ayrı sayfada.** Uygulamanın genel araması liste sayfasının üstünde yazılan kutu değil, arama sayfasını açan
   düğmedir. Düğme arama kutusu gibi görünür (büyüteç + "Film ya da dizi ara"); dokununca kendi adresi olan sayfa açılır
   (`/search?q=`), kutu orada otomatik odaklanır, sonuçlar orada çıkar, arananlar adreste durur. Bir tablonun içinde yerinde
@@ -284,6 +294,19 @@ Bunların yerine:
   yukarıda ama o sticky olsun"; "sağ taraf sabit mi kalsa, bir daha fazla butonu koyarız"; telefonda: "üstteki header
   sabit kalsın, zaten bir tane".)*
 
+- **Alta yapışık çubukta yalnız ana düğme durur.** Satın al, Başlat gibi düğme ekranın altına yapışabilir; altındaki
+  küçük yazılar (koşullar, geri yükle, gizlilik bağlantısı) çubuğa girmez, sayfanın akışında düğmeden önce durur. Yapışık
+  çubuk sayfanın son öğesidir: zemini sayfanın bittiği tonla buluşur, altında başka tonda bir bant kalmaz. *(10 Aralık
+  2026, bir uygulamanın satın alma sayfası: "bu detay hep açık olursa ekranı çok kaplıyor"; bağlantılar düğmenin altına
+  alınınca "arka planı çirkin duruyor".)*
+
+- **Alttaki işlem çubuğu araç çubuğudur, sekme şeridi değil.** Bir nesnenin sayfasında (görev, kayıt) telefonda alta
+  yapışan işlem çubuğunda düğmeler eşit aralıklı "ikon üstte, ad altta" dizilmez: öyle alttaki sekme şeridine benzer.
+  Sakin işlemler (geçmiş, taşı, sil) solda yalnız ikon; sayfanın en çok açıldığı iş adıyla, sakin zeminli tek düğme
+  olarak en sağda. Bu çubukta sil kırmızı değil, öteki ikonlarla aynı gri. Sayfada ayrı satırı olan işlem (Geçmiş gibi)
+  çubuğa alınınca sayfadaki satırı kalkar. *(11 Aralık 2026, Ajanda görev sayfası: "baya çirkin, action bar gibi
+  görünmedi"; "geçmiş de alttaki buton olsun, Diğer'e taşı en sağda olsun, silme kırmızı olmasın".)*
+
 - **Telefon uygulamasında hiçbir şey saatin ve ana ekran çizgisinin altına girmez.** Ekranın en üstündeki öğe (başlık,
   geri oku, sekme şeridi) durum çubuğunun altından başlar (`env(safe-area-inset-top)`); kaydırınca içerik saatin
   arkasında görünmesin diye o şeridin zemini sabit kalır. Alttaki sabit çubuk, yüzen düğme ve bottom sheet ana ekran
@@ -325,7 +348,10 @@ Bunların yerine:
   seçenekli geçişin seçili tarafı gibi olması istendi.)*
 - **Arayüz kendini anlatır.** Ekrana nasıl kullanılacağını anlatan cümle yazılmaz ("bir gün seç, sonra…", "aklında bir
   şey yoksa şuna bak"): durum birkaç kelimeyle söylenir, ne yapılacağını düğme ve yerleşim gösterir. *(8 Aralık 2026:
-  "bu kadar açıklamaya gerek yok, bunu hep yapıyorsun; basitçe durumu söylesen yeter, UI kendini anlatsın".)*
+  "bu kadar açıklamaya gerek yok, bunu hep yapıyorsun; basitçe durumu söylesen yeter, UI kendini anlatsın".)* Sayfanın
+  başına slogan kartı da konmaz ("Bütün macera açılsın" gibi büyük başlık, ikon, degrade kutu): sayfa doğrudan içerikle
+  başlar, durum gerekiyorsa tek satır ("Premium açık"). *(10 Aralık 2026, satın alma sayfası: "gerek olmayabilir;
+  basitçe koyalım, üstte açıklama olmasın".)*
 - **Boş liste boş kalmaz; boş durum düz yazı değildir.** Boş bir liste yalnız başlığı ve çizgisiyle bırakılmaz, her listede
   boş durum tasarlanır (kullanıcı ilk kez açtığında, filtre ya da board değiştirince, son kaydı silince). Boş durum yalnız
   yükleme bittikten sonra, gerçekten kayıt yoksa görünür; yüklenirken listenin yerinde sönük iskelet satırlar durur, "boş"
@@ -337,10 +363,15 @@ Bunların yerine:
   stok çizim ya da herkese aynı ikon değil. *(8 Aralık 2026, plan listesi: "Henüz planın yok…" yazısı beğenilmedi, "bir
   çizim falan olması lazım"; çizimin altındaki iki cümlelik açıklama da fazla bulundu. 9 Aralık 2026, Ajanda'da boş
   board: "Gündem" başlığı ve altında yalnız çizgi; "boşsa empty state göstermemiz lazım".)*
-- **Halka ve çerçeve seçimdir; öne çıkarmak başka yolla.** Takvimde bugün, öne çıkan bir gün ya da öğe çerçeve, halka ya da
-  vurgu renginde dolguyla işaretlenmez, seçili sanılır. Bugün yalnız yazı rengiyle; öne çıkan şey kendi içeriğiyle (büyük
-  afiş, ikiye bölünmüş kutu, biraz büyük ve gölgeli); aynı şey için altında ayrı bir kart açılmaz, fazla. *(8 Aralık 2026, vizyon takvimi: bugünün
-  halkası ve iki büyük filmin gününün kırmızı çerçevesi "seçili gibi oldu".)*
+- **Çerçeve ve dolgu seçimdir; öne çıkarmak başka yolla.** Takvimde öne çıkan bir gün ya da öğe, hücresi çerçeveyle ya da
+  vurgu renginde dolguyla işaretlenmez, seçili sanılır; öne çıkan şey kendi içeriğiyle (büyük afiş, ikiye bölünmüş kutu,
+  biraz büyük ve gölgeli); aynı şey için altında ayrı bir kart açılmaz, fazla. *(8 Aralık 2026, vizyon takvimi: iki büyük
+  filmin gününün kırmızı çerçevesi "seçili gibi oldu".)* Bugün, günlerin tek başına durduğu yerde (hafta başlığı) yazı
+  rengiyle yeter; ay ızgarası gibi kalabalık yerde renk belli olmuyor, orada rakam vurgu renginde dolu bir yuvarlağın içinde,
+  beyaz (hücre değil, yalnız rakam). İçi boş ince halka neon gibi duruyor, kullanılmaz. Çerçeve
+  yalnız henüz belli olmayana: yeni etkinliğin yerini gösteren taslak kutu çerçeveli ve soluk, kaydedilmiş her şey dolu. *(11 Aralık 2026, takvimin ay
+  görünümü: önce "belli etsin", halka denendi, "filled olsun, borderlı neon tarzı şeyleri sevmedim"; "haftalıkta gerek
+  yoktu, aylıkta istedim"; taslak için "bu daha belli değil, outline olsun, belli olan şeylerde gerek yok".)*
 - **Logo bir kez.** Sitede logo yalnızca üst çubukta; alt bilgide ad düz yazıyla. *(11 Kasım 2026.)*
 - **Kişi kullanıcı adıyla görünür**, gerçek adıyla değil; gerçek ad yalnızca kullanıcı adı boşsa yedek. *(29 Eylül 2026.)*
 - **Ekrandaki metin koda yazılmaz**, çeviri dosyasına; tarih, sayı, para kullanıcının diline göre biçimlenir.
