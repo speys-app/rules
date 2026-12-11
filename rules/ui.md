@@ -46,6 +46,13 @@ adresindeki kuralları oku ve uy."
 - **Giriş tek ekran, girişliyken onun hâli.** Başka bir uygulamanın "X ile giriş"i, kişi zaten girişliyse ayrı bir onay
   sayfası açmaz: aynı giriş ekranı "Hesabını seç" hâline geçer (hesabın satırı, "Başka hesapla gir"), Google'ın hesap
   seçicisi gibi. *(2 Aralık 2026: "normal giriş ekranından farklı olmasın, zaten girişliyse bir state gibi olsun".)*
+  Cihazda birden çok hesap açık kalır: seçicide hepsi alt alta (fotoğraf, ad, e-posta), dokununca yeniden giriş
+  istemeden o hesaba geçilir; "Başka hesapla gir" yeni hesabı listeye ekler, öncekini kapatmaz. Çıkış yapılan hesap
+  listeden düşmez: son görüldüğü haliyle (fotoğraf, ad) kalır, yanında sönük "Oturum kapatıldı" yazar, dokununca
+  yeniden giriş istenir, e-posta hazır yazılı gelir. Hesabı listeden tamamen kaldırmak seçicinin altındaki küçük
+  bağlantıyla. Uygulamanın içinde de profilden "Hesap değiştir" aynı seçiciyi açar. *(11 Aralık 2026: aynı cihazda iki
+  ayrı kişinin hesabı; "iki girişi de tutalım, Google gibi gösterelim"; "Google'da çıkış yapılan da kalıyor, oturum
+  sonlandırıldı yazıyor ama son durumu görünüyor".)*
   Giriş isteyen uygulama başka bir şirketinse hesap seçiminden sonra izin ekranı gelir, Google'ınki gibi: aynı giriş
   ekranının dilinde, üstte "X × uygulama", hangi hesapla, uygulamanın neleri göreceği satır satır, gizlilik politikası,
   İptal / İzin ver. İzin bir kez sorulur; verilen izin hesabın bağlantılar listesinde "X ile girdiğin uygulamalar"
